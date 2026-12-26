@@ -96,7 +96,8 @@ button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transit
 <div class="two"><div class="panel"><h3>Story choices</h3><div id="story"></div></div><div class="panel"><h3>Classroom answers</h3><p>A correct answer raises Knowledge, or Expression when a classmate asked you. Days marked “exam” have two questions.</p><div class="bar" id="mon"></div><div id="cls"></div></div></div>
 <div class="panel"><h3>What the five stats need</h3><div id="stats"></div></div></section>
 <style>
-.who{display:flex;flex-wrap:wrap;gap:8px}.who .btn small{display:block;font-size:13px;font-weight:600;line-height:1.1}
+.who{display:flex;flex-wrap:wrap;gap:18px 26px}.who section{flex:var(--n) 1 calc(var(--n)*106px);max-width:100%}.who h3{margin-bottom:9px}
+.who section div{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.who .btn{padding:7px 6px;line-height:1.2}.who .btn small{display:block;font-size:14px;font-weight:600}.who p{flex:1 0 100%;max-width:none;margin:0}
 .ranks{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.ranks .btn{min-width:46px;padding-inline:10px}.ranks .past{background:#e9d36a}
 .say{border-top:2px solid #e6d58a;padding:14px 0}.say q{display:block;color:var(--dim);font-weight:500}.say .a{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .pick{background:var(--y);border:2.5px solid var(--ink);border-radius:14px 14px 14px 3px;padding:7px 13px;font-weight:800}.pick small{display:block;font-weight:600;font-size:13px}.pick.alt{background:#fff}
@@ -342,9 +343,10 @@ function choices(){
  $('cls').innerHTML=CLASS[S.m].map(([d,a])=>{const k='c'+d;return`<label class="tick" for="${k}"><input type="checkbox" id="${k}" data-c="${k}" ${S.ck[k]?'checked':''}><span><small>${N[S.m]} ${d.split('/')[1].replace('*','')}${d.includes('*')?' · exam':''}</small><strong>${esc(a)}</strong></span></label>`}).join('');
  $('stats').innerHTML=STATS.map(([n,r,h])=>`<div class="stat"><b>${n}</b><div class="rungs">${r.map(([w,p])=>`<span><b>${p}</b>${w}</span>`).join('')}</div><p>${h}</p></div>`).join('');
 }
+const GROUPS=[['Your team',['magician','chariot','priestess','emperor','lovers','fortune']],['School',['kou','daisuke','yumi','ayane','moon','hanged']],['Home',['justice','hierophant']],['Around town',['aeon','temperance','hermit','jester','empress','devil','tower','death']]];
 function links_(){
  const c=cap(),v=LINKS.filter(l=>l.s<=c&&!(S.sport&&l.a=='Strength'&&l.id!=S.sport)&&!(S.cult&&l.a=='Sun'&&l.id!=S.cult)),h=LINKS.filter(l=>l.s>c).length;if(!v.find(l=>l.id==S.link))S.link=v[0]?v[0].id:'';
- $('who').innerHTML=v.map(l=>`<button class="btn" data-l="${l.id}" aria-pressed="${S.link==l.id}">${l.n}<small>${l.a}</small></button>`).join('')+(h?`<span style="align-self:center">${h} more unlock later</span>`:'');
+ $('who').innerHTML=GROUPS.map(([t,ids])=>{const m=ids.map(id=>v.find(l=>l.id==id)).filter(Boolean);return m.length?`<section style="--n:${m.length}"><h3>${t}</h3><div>${m.map(l=>`<button class="btn" data-l="${l.id}" aria-pressed="${S.link==l.id}">${l.n}<small>${l.a}</small></button>`).join('')}</div></section>`:''}).join('')+(h?`<p>${h} more unlock later in the story.</p>`:'');
  const l=v.find(l=>l.id==S.link);if(!l){$('link').innerHTML='<p>Social links open on April 16.</p>';return}
  const i=Math.min(S.rank[l.id]||0,l.k.length-1),[r,n,qs]=l.k[i];
  $('link').innerHTML=`<h3>${l.n}, ${l.a} arcana</h3><p>${esc(l.t)}</p>${(w=>`${w[0]?`<div class="week" role="img" aria-label="Usually free on ${[...w[0]].map(x=>DAY[x]).join(', ')}">${DAY.map((x,j)=>`<span class="${w[0].includes(j)?'on':''}">${x}</span>`).join('')}</div>`:''}<dl style="margin:12px 0"><dt>Where</dt><dd>${w[2]}</dd><dt>${w[0]?'In rain':'When'}</dt><dd>${w[1]}</dd><dt>Finish by</dt><dd>${w[3]}</dd></dl>${w[4]?`<p><span class="kind" style="--c:#d9222f">Deadline</span>${w[4]}</p>`:''}`)(W[l.id])}<b>Which rank are you going for?</b><div class="ranks">${l.k.map((k,j)=>`<button class="btn ${j<i?'past':''}" data-r="${j}" aria-pressed="${j==i}">${k[0]}${/^(Romance|Friends|Other route)/.test(k[1])?' '+k[1].match(/^(Romance|Friends|Other route)/)[0].toLowerCase():''}</button>`).join('')}</div>
