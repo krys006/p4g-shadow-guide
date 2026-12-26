@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P4G shadow guide</title>
+<meta name="claude:search" content="An interactive fan guide to Persona 4 Golden on a bright yellow page with a retro television. Turn the channel to your dungeon floor to see which Shadows appear and what they are weak to, practise hits on them, check boss affinities, look up dialogue choices, social link answers and classroom answers, check a calendar of who is free each day and key deadlines, compare school clubs, and play a timed weakness quiz. Later dungeons stay hidden until you reach them. Also a bestiary, walkthrough companion or cheat sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Barlow:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffd900;--y2:#ffc400;--ink:#1c1500;--card:#fffbe6;--red:#d9222f;--dim:#5a4a10;
+--fire:#e8402a;--ice:#1b87cf;--elec:#7d3fc4;--wind:#128a4c;--light:#b98200;--dark:#44306b;--phys:#7b5636;--alm:#d2307f}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--y);color:var(--ink);font:600 16px/1.5 Barlow,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(25px,3.4vw,36px)}h3{font-size:19px}p{margin:0 0 12px;max-width:68ch}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.btn,select,input[type=search]{min-height:44px;border:2.5px solid var(--ink);border-radius:10px;background:var(--card);padding:6px 14px;font-weight:700}
+.btn:hover{background:#fff}.btn[aria-pressed=true],.btn.on{background:var(--ink);color:var(--y)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.el{display:inline-flex;align-items:center;gap:5px;border-radius:7px;padding:2px 9px;color:#fff;background:var(--c);font-weight:700;font-size:14px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.head{background:var(--ink);color:var(--y)}.head .wrap{display:flex;align-items:center;gap:16px;min-height:58px;padding-block:8px}
+.head h1{font-size:24px}.head p{margin:0 0 0 auto;font-size:15px;color:#ffeb8a}
+@media(max-width:560px){.head h1{font-size:21px}.head p{display:none}}
+</style>
+<header class="head"><div class="wrap"><h1>P4G shadow guide</h1><p>Persona 4 Golden fan guide</p></div></header>
+<style>
+.hero{position:relative;overflow:clip;padding-block:22px 34px;background:var(--y)}
+.arcs{position:absolute;right:-180px;top:-190px;width:900px;height:900px;z-index:0}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}.hero .wrap>div:first-child{display:flex;flex-direction:column}
+.ctl{display:flex;flex-direction:column;flex:1;gap:14px}.ctl label{display:grid;gap:4px}.ctl select{width:100%}
+.bring{flex:1;display:flex;flex-direction:column;gap:6px;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;padding:14px}
+.bring div{flex:1;min-height:25px;display:grid;grid-template-columns:72px 1fr 54px;gap:10px;align-items:center;font-size:15px}.bring div span:last-child{text-align:right}
+.bring i{height:62%;min-height:14px;max-height:30px;border-radius:5px;background:var(--c)}.bring .zero{color:#7a6a2e}.bring .zero i{background:#eee3b6}.bring small{min-height:42px;font-size:14px;line-height:1.45}
+.tv{position:relative;background:#2a1f05;border:4px solid var(--ink);border-radius:30px;padding:18px 18px 14px;margin-top:62px;box-shadow:10px 12px 0 rgba(28,21,0,.22);background-image:linear-gradient(160deg,#6b4a14,#3a2806 60%)}
+.ant{position:absolute;left:50%;top:-70px;width:220px;margin-left:-110px;height:70px}
+.scr{position:relative;border:5px solid var(--ink);border-radius:26px/22px;background:#1a2440;padding:14px;container-type:inline-size;overflow:hidden;background-image:radial-gradient(circle at 50% 40%,#35508c,#121a33 85%);color:#fff}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px),linear-gradient(125deg,rgba(255,255,255,.13),transparent 32%)}
+.scr.flick{animation:fl .28s steps(3)}@keyframes fl{0%{filter:brightness(3) contrast(.4)}60%{transform:translateX(5px)}100%{filter:none}}
+.scr header{display:flex;align-items:center;gap:10px;font-weight:800;height:38px;margin:-5px 0 8px;position:relative;z-index:1}
+/* the screen has one fixed height; rows and tiles stretch to fill it, whatever the count (see fit()) */
+.mini{height:410px;display:flex;flex-direction:column;gap:8px}.mini div{flex:1 1 0;min-height:0;display:flex;gap:8px}
+.pg{display:flex;align-items:center;gap:7px;flex:none}.pg.one{display:none}.pg .btn{color:var(--ink);min-height:36px;padding:0 10px;font-size:14px}.pg .btn:disabled{opacity:.45}
+#scd{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#scn{flex:none}
+.mini button{flex:1 1 0;border:0;background:rgba(255,255,255,.1);border-radius:12px;color:#fff;padding:6px 5px;text-align:center;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden}.mini .lg{font-size:17px;gap:8px}.mini .tx{display:flex;flex-direction:column;align-items:center;gap:inherit}.mini .rw{flex-direction:row;gap:9px;padding-inline:6px}.rw .tx{align-items:flex-start;text-align:left;gap:6px}.rw .pips{justify-content:flex-start}.mini small{font-size:14px;color:#d5ddf3}
+.mini button:hover{background:rgba(255,255,255,.24)}.mini .pic{width:var(--p);height:var(--p);flex:none}
+.pips{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.pips .el{font-size:13px;padding:0 6px}.lg .pips .el{font-size:14px;padding:1px 9px}
+@container (max-width:520px){.mini{height:500px;gap:6px}.mini div{gap:6px}.mini button{padding-inline:3px;font-size:13px}.mini .lg{font-size:16px}.pg:not(.one)+#scn{display:none}}
+.knobs{display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--y)}
+.knobs .btn{background:var(--y);color:var(--ink)}.knobs .big{font-size:22px;margin-inline:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tv{margin-top:48px;padding:12px}.scr{padding:10px}}
+</style>
+<div class="hero"><svg class="arcs" viewBox="0 0 900 900" aria-hidden="true"><g fill="none" stroke-width="46"><circle cx="450" cy="450" r="420" stroke="#ff9d00"/><circle cx="450" cy="450" r="374" stroke="#f2662b"/><circle cx="450" cy="450" r="328" stroke="#fff3a6"/><circle cx="450" cy="450" r="282" stroke="#ffb300"/></g></svg>
+<div class="wrap"><div><div class="ctl"><label for="dsel">Where are you in the story?<select id="dsel"></select></label>
+<div class="bring" id="bring" aria-live="polite"></div></div></div>
+<div class="tv"><svg class="ant" viewBox="0 0 220 70" aria-hidden="true"><path d="M110 70 40 8M110 70 186 14" stroke="#1c1500" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="8" r="8" fill="#d9222f"/><circle cx="186" cy="14" r="8" fill="#d9222f"/></svg>
+<div class="scr" id="scr"><header><span id="scd"></span><span class="pg" id="pg"><button class="btn" id="pp">Back</button><span id="pn" aria-live="polite"></span><button class="btn" id="px">More</button></span><span id="scn"></span></header><div class="mini" id="mini"></div></div>
+<div class="knobs"><button class="btn" id="fdn">Floor down</button><span class="big" id="fno"></span><button class="btn" id="fup">Floor up</button></div></div>
+</div></div>
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--ink)}.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;color:var(--y);text-decoration:none;font-weight:800;padding:14px 14px 11px;border-bottom:5px solid transparent}
+.tabs a:first-child{margin-left:auto}.tabs a:last-child{margin-right:auto}
+.tabs a[aria-current]{background:var(--y);color:var(--ink)}
+main{padding-block:30px 56px;background:var(--y2)}.view{display:grid;gap:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar input{flex:1 1 210px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px}
+.card{display:grid;grid-template-columns:66px 1fr;gap:4px 12px;text-align:left;border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:12px;align-content:start}
+button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transition:transform .12s}
+.pic{width:66px;height:66px;border-radius:14px;background:var(--c);display:block}.card .pic{grid-row:span 2}
+.card b{font-size:17px;line-height:1.2;font-weight:800}.card small{font-size:14px;color:var(--dim)}
+.card .wk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:14px;margin-top:4px}
+.card.done{opacity:.72}.card.done b::after{content:" ✓";color:var(--wind)}
+.boss{grid-template-columns:92px 1fr}.boss .pic{width:92px;height:92px}.bosses{grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr))}
+.boss p{grid-column:1/-1;margin:6px 0 0;font-weight:500}
+.veil{border-style:dashed;background:#ffe98a}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#enemies">Enemies</a><a href="#bosses">Bosses</a><a href="#choices">Story and class answers</a><a href="#links">Social links</a><a href="#calendar">Calendar</a><a href="#clubs">Clubs</a><a href="#quiz">Weakness quiz</a></div></nav>
+<main><div class="wrap">
+<section class="view" id="v-enemies"><h2>Every Shadow you can meet so far</h2>
+<div class="bar"><input type="search" id="q" placeholder="Search a name, e.g. Hand" aria-label="Search enemies"><select id="dun" aria-label="Dungeon"></select><select id="sort" aria-label="Sort"><option value="l">Sort by level</option><option value="n">Sort by name</option><option value="x">Sort by EXP</option></select></div>
+<div class="bar" id="wf" role="group" aria-label="Weak to"></div><p id="count" aria-live="polite"></p><div class="grid" id="list"></div></section>
+<section class="view" id="v-bosses" hidden><h2>Bosses</h2><p>Bosses above your floor stay covered until you tap them. Nearly every boss blocks light and dark, so skip Hama and Mudo.</p><div id="blist"></div></section>
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:18px}
+.tick{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:12px 0;border-top:2px solid #e6d58a;align-items:start;cursor:pointer}.tick:first-of-type{border:0}
+.tick input{width:26px;height:26px;accent-color:var(--ink);margin:2px 0}.tick strong{font-size:18px;font-weight:800;display:block;line-height:1.25}.tick small{font-size:14px;color:var(--dim)}
+.tick:has(:checked) strong{text-decoration:line-through;opacity:.6}
+.up{display:inline-block;background:var(--ink);color:var(--y);border-radius:6px;padding:1px 8px;font-size:14px;margin-top:4px}
+.stat{display:grid;gap:3px;padding:10px 0;border-top:2px solid #e6d58a}.stat:first-of-type{border:0}.stat p{margin:0;font-weight:500}
+.rungs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.rungs span{background:var(--y);padding:4px 5px;font-size:13px;line-height:1.2;border-radius:5px}.rungs b{display:block}
+</style>
+<section class="view" id="v-choices" hidden><h2>Which answer should you pick?</h2>
+<p>Most main story replies change nothing, so say what you like. These are the ones the source walkthrough marks as raising a stat.</p>
+<div class="two"><div class="panel"><h3>Story choices</h3><div id="story"></div></div><div class="panel"><h3>Classroom answers</h3><p>A correct answer raises Knowledge, or Expression when a classmate asked you. Days marked “exam” have two questions.</p><div class="bar" id="mon"></div><div id="cls"></div></div></div>
+<div class="panel"><h3>What the five stats need</h3><div id="stats"></div></div></section>
+<style>
+.who{display:flex;flex-wrap:wrap;gap:8px}.who .btn small{display:block;font-size:13px;font-weight:600;line-height:1.1}
+.ranks{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.ranks .btn{min-width:46px;padding-inline:10px}.ranks .past{background:#e9d36a}
+.say{border-top:2px solid #e6d58a;padding:14px 0}.say q{display:block;color:var(--dim);font-weight:500}.say .a{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pick{background:var(--y);border:2.5px solid var(--ink);border-radius:14px 14px 14px 3px;padding:7px 13px;font-weight:800}.pick small{display:block;font-weight:600;font-size:13px}.pick.alt{background:#fff}
+.any{color:var(--dim)}
+</style>
+<section class="view" id="v-links" hidden><h2>Social link answers</h2><p>Carry a Persona of the same arcana when you hang out. It adds bonus points, and the scores here assume you have one.</p><div class="who" id="who"></div><div class="panel" id="link"></div></section>
+<style>
+.months{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.months .btn{flex:none}
+.calw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:820px){.calw{grid-template-columns:minmax(0,1fr)}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal>span{text-align:center;font-size:14px}
+.cal button{min-height:58px;border:2px solid var(--ink);border-radius:9px;background:#fff;padding:4px;font-weight:800;text-align:left;line-height:1.15;display:flex;flex-direction:column;justify-content:space-between}
+.cal button.rn{background:#cfe6f5}.cal button.off{background:#e9d99a}.cal button:hover{background:var(--y)}.cal button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+.cal i{display:flex;gap:3px}.cal i b{width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid #fff}
+.kd{display:grid;grid-template-columns:104px 1fr;gap:4px 12px;padding:10px 0;border-top:2px solid #e6d58a}.kd:first-of-type{border:0}.kd>b{font-weight:800}
+.kind{display:inline-block;border-radius:6px;padding:1px 8px;font-size:14px;color:#fff;background:var(--c);margin-right:6px}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.names button,.names span{border:2px solid var(--ink);border-radius:9px;background:var(--y);padding:7px 11px;min-height:40px}.names span{background:none;border-style:dashed}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:430px;margin:12px 0}.week span{text-align:center;border-radius:7px;padding:5px 0;background:#efe3b0;color:var(--dim);font-size:14px}.week .on{background:var(--ink);color:var(--y);font-weight:800}
+.club{display:grid;gap:10px;align-content:start}.club dl{grid-template-columns:84px 1fr}.club.sel{background:#fff;outline:5px solid var(--ink)}.club p{margin:0}
+</style>
+<section class="view" id="v-calendar" hidden><h2>Calendar</h2><p>Pick a day to see the weather and who is free. It assumes you clear each dungeon early. Until you do, your party members are mostly busy.</p><div class="months" id="cm"></div>
+<div class="calw"><div class="panel"><div class="cal" id="cal"></div><p style="margin:12px 0 0;font-size:14px">Blue days are rainy. Tan days are taken up by the story or exams. Dots mark key dates.</p></div><div class="panel" id="day" aria-live="polite"></div></div>
+<div class="panel"><h3>Dates to remember</h3><div class="bar" id="kf" style="margin:12px 0"></div><div id="kd"></div></div></section>
+<section class="view" id="v-clubs" hidden><h2>Clubs</h2><p>You can join one sports club and one culture club, and you can’t switch. Neither choice is wrong. Tap the ones you joined and the calendar and social links will match.</p>
+<h3>Sports club, from April 19</h3><p>Ask about clubs in the Faculty Office, then go to the gym exit on Classroom Building 1F. You befriend both boys either way. Rank 4 also opens the way to another social link.</p><div class="two" id="sport"></div>
+<h3>Culture club, from April 25</h3><p>Go to Practice Building 1F and enter the drama or music room. You only get to know the girl in the club you join.</p><div class="two" id="cult"></div>
+<div class="panel"><h3>Fitting both into your week</h3><p style="margin-top:8px">Both clubs meet on Tuesday and Thursday, so they compete for the same afternoons. Use dry Tuesdays, Thursdays and Saturdays for sports. Save Mondays and rainy days for the culture club, because it still meets in the rain.</p><p style="margin:0">Neither club meets in the week before exams.</p></div></section>
+<style>
+.quiz{background:#1a2440;background-image:radial-gradient(circle at 50% 30%,#35508c,#121a33);color:#fff;border:5px solid var(--ink);border-radius:26px;padding:22px;display:grid;gap:16px;justify-items:center;text-align:center}
+.quiz .pic{width:130px;height:130px}.quiz .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;max-width:560px}
+.opts button{min-height:54px;border:2.5px solid #0d1326;border-radius:12px;background:var(--c);color:#fff;font-weight:800}.opts button:hover{filter:brightness(1.15)}.opts .yes{outline:4px solid var(--y)}.opts .no{opacity:.35}
+.time{width:100%;max-width:560px;height:12px;background:#0d1326;border-radius:6px;overflow:hidden}.time i{display:block;height:100%;background:var(--y);width:100%}
+.quiz .btn{color:var(--ink)}.quiz p{margin:0}
+</style>
+<section class="view" id="v-quiz" hidden><h2>Weakness quiz</h2><p>Ten Shadows from the dungeons you have reached, ten seconds each. Faster answers score more.</p><div class="quiz" id="quiz"></div></section>
+</div></main>
+<style>
+footer{background:var(--ink);color:#ffeb8a;font-weight:500}footer::before{content:"";display:block;height:24px;background:linear-gradient(#ff9d00 0 33.3%,#f2662b 0 66.6%,#fff3a6 0)}
+footer .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,6vw,88px);padding-block:36px 44px}footer a{color:var(--y);text-underline-offset:3px}
+.about{display:flex;flex-direction:column;align-items:flex-start}.about h2{color:var(--y);margin-bottom:14px}.about .btn{color:var(--ink);background:var(--y);margin-top:auto}
+.src h3{color:var(--y);margin-bottom:12px}footer dl{grid-template-columns:118px 1fr;gap:0 14px}footer dt,footer dd{padding:7px 0;border-top:1px solid #4d3f12}footer dt{color:#cdb95f}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}.about .btn{margin-top:8px;width:100%}}
+dialog{border:4px solid var(--ink);border-radius:22px;background:var(--card);color:var(--ink);padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(28,21,0,.72)}
+.top{position:relative;background:#1a2440;color:#fff;padding:18px;display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center}
+.top .pic{width:128px;height:128px}.top h2{font-size:26px;padding-right:44px}.top p{margin:4px 0 0}
+.x{color:var(--ink);position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0}
+.hp{height:16px;border-radius:8px;background:#0d1326;overflow:hidden;margin-top:9px}.hp i{display:block;height:100%;background:#54d06c;transition:width .25s}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-9px) rotate(-4deg)}60%{transform:translateX(8px) rotate(3deg)}}
+.in{padding:18px;display:grid;gap:16px}.aff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.aff button{border:2.5px solid var(--c);border-radius:12px;background:#fff;padding:7px 3px;min-height:62px;font-weight:700;line-height:1.2}
+.aff button b{display:block;font-size:14px;color:var(--c);font-weight:800}.aff .w{background:var(--c);color:#fff}.aff .w b{color:#fff}.aff button:hover{box-shadow:0 3px 0 var(--ink)}.aff button:disabled{opacity:.5}
+.see{display:grid;place-items:center;text-align:center;text-decoration:none;color:var(--ink);background:var(--y)}#msg{min-height:44px;font-weight:800;font-size:18px;margin:0}
+dl{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;margin:0}dt{color:var(--dim)}dd{margin:0}
+@media(max-width:460px){.top{grid-template-columns:86px 1fr}.top .pic{width:86px;height:86px}.top h2{font-size:21px}}
+</style>
+<footer><div class="wrap"><div class="about"><h2>P4G shadow guide</h2><p>An unofficial fan guide. The pictures are original icons drawn for this page, not game art. Persona 4 Golden belongs to Atlus and Sega.</p><button class="btn" id="spoil"></button></div>
+<div class="src"><h3>Where the information comes from</h3><dl>
+<dt>Enemies</dt><dd><a href="https://github.com/aqiu384/megaten-fusion-tool">megaten-fusion-tool</a></dd>
+<dt>Bosses</dt><dd><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2132014646">Steam shadow guide</a>, <a href="https://samurai-gamers.com/persona-4-golden/p4g-yukikos-castle-dungeon-guide/">Samurai Gamers</a></dd>
+<dt>Choices, links</dt><dd><a href="https://github.com/ronwindy/persona-4-golden-guide">ronwindy’s guide</a>, <a href="https://github.com/Lawlheart/Persona-4-Golden-Guide">Lawlheart’s guide</a></dd>
+<dt>Schedules</dt><dd><a href="https://www.siliconera.com/here-are-the-persona-4-golden-social-link-locations/">Siliconera</a>, with both guides above</dd>
+<dt>Clubs</dt><dd><a href="https://megatenwiki.com/wiki/Artisan_Apprentice">Megami Tensei Wiki</a></dd>
+<dt>Class answers</dt><dd><a href="https://www.pushsquare.com/guides/persona-4-golden-exam-answers-all-school-and-test-questions-answered">Push Square</a></dd></dl></div></div></footer>
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const EL=[['Physical','phys'],['Fire','fire'],['Ice','ice'],['Electric','elec'],['Wind','wind'],['Light','light'],['Dark','dark'],['Almighty','alm']];
+const WORD={w:'Weak','-':'Normal',s:'Resists',n:'Blocks',r:'Reflects',d:'Absorbs'};
+// dungeon key, name, floors, last date (mmdd, school year order) that counts as "reached"
+const D=[['ts','Twisted Shopping District',1,416],['yc',"Yukiko's Castle",8,517],['sb','Steamy Bathhouse',11,623],['ms','Marukyu Striptease',11,726],['vq','Void Quest',10,915],['sl','Secret Laboratory',9,1105],['hv','Heaven',10,1207],['mi','Magatsu Inaba',3,1412],['mm','Magatsu Mandala',6,1412],['hf','Hollow Forest',10,1519],['yh','Yomotsu Hirasaka',9,1600]];
+// bosses: name, dungeon, floor, kind, level, HP, affinities, icon, tip
+const B=[
+['Shadow Yosuke','ts',1,'Story',3,300,'---w-nn-','flag','Use Zio every turn. Guard when it powers up, then go straight back to electricity.'],
+['Shadow Chie','yc',2,'Story',6,1000,'s---wnn-','flag','Yosuke’s Garu knocks it down. It can put up a wall against wind, so guard and heal until that fades. Its electric attacks hurt Yosuke, so have him guard when it targets him.'],
+['Avenger Knight','yc',5,'Mini boss',11,900,'-w---nn-','helm','Agi or Firecrackers knock it down. It may cast Red Wall, which cancels the fire weakness for a few turns. Heal early, because Power Charge makes the next hit much bigger.'],
+['Shadow Yukiko','yc',8,'Story',15,2500,'-dw--nn-','flame','Chie’s Bufu hits the weakness, but fire hits Chie’s. Have her guard when she is targeted. White Wall cancels the ice weakness for a while, so switch to physical hits. Aim for level 13 to 15 and never use fire.'],
+['Charming Prince','yc',8,'Summon',14,1000,'---wsnn-','crown','Arrives partway through the boss fight and heals it. Knock it out first with Zio. It can also silence and frighten you. Sources list 850 to 1,000 HP.'],
+['Contrarian King','yc',8,'Optional',17,1600,'-d--nnn-','crown','Appears if you come back after the dungeon is cleared. No weakness, and Rampage hits everyone, so bring a Persona that resists physical. Aim for level 18 to 20.'],
+['Daring Gigas','sb',7,'Mini boss',24,928,'-----nn-','fist','No weakness. It buffs itself fast, so finish it quickly and keep Rakunda and Tarunda up.'],
+['Nice Guy','sb',11,'With boss',24,800,'-nw-snn-','heart','Defeat this helper first. Ice knocks it down.'],
+['Tough Guy','sb',11,'With boss',24,2500,'-wn-snn-','fist','Defeat this one second, with fire.'],
+['Shadow Kanji','sb',11,'Story',25,2000,'---d-nn-','flame','Never use electricity. It causes Rage and Poison and follows Power Charge with a big physical hit, so guard after a charge. Aim for level 25 to 27.'],
+['Intolerant Officer','sb',11,'Optional',27,3000,'---w-nn-','badge','Electricity is the shown weakness. Ice and wind also do a little extra damage. Aim for level 27 to 29.'],
+['Amorous Snake','ms',7,'Mini boss',33,1012,'-w---nn-','snake','Fire knocks it down. Bring cures for Panic and Poison.'],
+['Shadow Rise','ms',11,'Story',35,2800,'-----nn-','flag','No weakness. When it analyses your party your attacks stop landing, so save SP and let the scene play out.'],
+['Shadow Teddie','ms',11,'Story',35,5000,'--d--nn-','flag','Starts straight after the previous fight with your party healed. Never use ice. Guard as it readies its biggest attack. It is a long fight, so save SP.'],
+['Momentary Child','ms',11,'Optional',37,4500,'--w--nn-','rattle','Ice knocks it down. All of its damage is physical, so resist that. Aim for level 32 to 35.'],
+['Killing Hand','vq',7,'Mini boss',42,885,'-----nn-','hand','Clear the Almighty Hands it summons with ice, then focus on it.'],
+['Mitsuo the Hero','vq',10,'Shell',45,1400,'-----nn-','helm','This is an outer shell. Break it to reach the real boss, and break it again if it is rebuilt.'],
+['Shadow Mitsuo','vq',10,'Story',45,4000,'-----nn-','flag','Spend your strongest attacks while the shell is down. Aim for level 40 to 43.'],
+['Escapist Soldier','vq',10,'Optional',47,3800,'s----nn-','helm','Ice and wind do about 25% extra damage without knocking it down. Protect against dark and Fear.'],
+['Dominating Machine','sl',4,'Mini boss',53,3070,'-----nn-','gear','Physical attacker only. Ice does about 10% more. Guard after Power Charge.'],
+['Shadow Naoto','sl',9,'Story',55,5500,'-s---nn-','flag','Electricity does slightly more damage but will not knock it down. Bring cures for Silence and Enervation.'],
+['Extreme Vessel','sl',9,'Optional',57,4800,'----wnn-','vase','Wind knocks it down. Fire, ice and electricity do about 25% extra damage. Aim for level 55 to 56.'],
+['World Balance','hv',7,'Mini boss',63,1200,'-----nn-','scale','No weakness. Watch for Mind Charge before a big spell.'],
+['Kunino-sagiri','hv',10,'Story',65,8500,'-----nn-','eye','Its Quad Converge move changes which element hurts it most. It can take control of your friends, so bring a Persona that blocks physical. Aim for level 60 to 62.'],
+['Lost Okina','hv',10,'Optional',67,4000,'n-d--nn-','fan','Never use physical or ice. It lowers your stats, so bring Dekunda.'],
+['Tohru Adachi','mi',3,'Story',73,4200,'-----nn-','flag','Physical does reduced damage even though it shows as normal. Another fight follows with no break.'],
+['Ameno-sagiri','mi',3,'Story',75,8000,'-----nn-','eye','Bewildering Fog makes it untouchable for a few turns. Heal and rebuff until it clears. Aim for level 70 to 73.'],
+['Chaos Fuzz','mm',3,'Mini boss',70,600,'-----nn-','badge','It keeps summoning copies and helpers. Hit everyone at once.'],
+['Envious Giant','mm',6,'Mini boss',75,3333,'-ssdsnn-','mount','Never use electricity. It resists the other elements. Prepare for Panic and Almighty attacks.'],
+['Gorgeous King','hf',4,'Mini boss',77,4000,'wssssnn-','crown','Physical is weak but damage of every kind is cut heavily. Almighty does about 2.5 times normal damage.'],
+["Heaven's Giant",'hf',7,'Mini boss',77,3333,'snnnnnn-','mount','Bring items or skills that break its elemental blocks.'],
+['Marie','hf',10,'Story',77,5000,'s----rr-','flag','The fight changes at half health, when your SP is halved.'],
+['Kusumi-no-Okami','hf',10,'Story',77,8000,'rrrrrrr-','eye','Reflects everything it shows, so use Almighty or items that break resistances.'],
+['Neo Minotaur','yh',3,'Mini boss',78,4240,'-----nn-','horn','Fire, ice, electricity and wind all do about 4.5 times damage without knocking it down. It only uses Rampage.'],
+['Sleeping Table','yh',6,'Mini boss',82,2000,'-----nn-','table','No weakness. Bring a cure for Fear.'],
+['Izanami','yh',9,'Story',90,3500,'-----nn-','eye','Physical does about half damage. Watch for Mind Charge.'],
+['Izanami-no-Okami','yh',9,'Final',90,8000,'---d-nn-','eye','Follows straight on. Never use electricity, and keep the whole party healed.']
+].map(([n,d,f,kind,l,h,r,ic,tip])=>({n,d,f,kind,l,h,r,ic,tip}));
+const STORY=[[412,'Morooka asks your name','...You calling me a loser?','Courage'],[414,'Chie: “So...uh...We’re still alive...”','Are you guys okay?','Understanding'],[415,'Yosuke: “Could you just walk away?”','I’m worried about Chie.','Understanding'],[427,'Yosuke wonders who could be doing this','Let’s call it a day.','Understanding'],[515,'Yosuke asks which one is your type','Neither.','Courage'],[617,'Yosuke asks you to stop someone eating','Don’t do this. (needs Expression level 3)','Expression'],[710,'Rise says she owes you her life','Leave it to me.','Courage'],[710,'Nanako seems scared','I’m here with you.','Understanding'],[723,'Rise asks how your exams went','Just you wait and see.','Expression'],[1027,'Yosuke asks if you want them in it','Enter the pageant, dammit.','Expression'],
+[1203,'Ending choice: “What do you want to do... Leader?”','Save first. In order: 3rd, 1st, 3rd, 2nd, 3rd, 2nd option','Good ending path'],[1205,'Ending choice: name the person, then tell your friends','Save first. Pick the 10th person on the list, then the 1st option','Good ending path'],[1520,'Ending choice: go home for tomorrow?','Pick the 2nd option to keep going','True ending path']];
+const STATS=[['Courage',[['Average',0],['Reliable',16],['Brave',40],['Daring',80],['Heroic',140]],'Odd food in the fridge (check April 25, then Mondays), the Aiya beef bowl on rainy days, the hospital job, brave replies.'],['Knowledge',[['Aware',0],['Informed',30],['Expert',80],['Professor',150],['Sage',240]],'Study at the library or your desk, especially when it rains, and answer in class.'],['Diligence',[['Callow',0],['Persistent',16],['Strong',40],['Persuasive',80],['Rock Solid',130]],'The envelope job, sports club, the garden and Aiya.'],['Understanding',[['Basic',0],['Kindly',16],['Generous',40],['Motherly',80],['Saintly',140]],'The daycare and origami jobs, and kind replies.'],['Expression',[['Rough',0],['Eloquent',13],['Persuasive',33],['Touching',53],['Enthralling',85]],'Help classmates answer in class, join the culture club, take the translator or tutor job.']];
+// original icons on a 64 grid: K ink, W cream, A accent light
+const I={
+bubble:'<path class=W d="M10 14h44v28H32L20 54V42H10z"/><path class=K d="M18 24h28v4H18zM18 32h18v4H18z"/>',
+fish:'<path class=W d="M8 32c10-18 28-18 38-3l11-9v24l-11-9C36 50 18 50 8 32z"/><circle class=K cx="21" cy="29" r="4"/><path class=S d="M31 23c5 6 5 12 0 18"/>',
+bird:'<path class=K d="M7 30 20 20c3-8 16-9 20 1l17 27-20-5-5 9-4-9c-9-2-12-9-10-16z"/><circle class=W cx="27" cy="22" r="3"/><path class=A d="M34 28c6 2 11 7 14 13-8 0-14-5-14-13z"/>',
+twins:'<circle class=W cx="23" cy="34" r="15"/><circle class=K cx="42" cy="30" r="15"/><circle class=K cx="18" cy="32" r="3"/><circle class=K cx="27" cy="32" r="3"/><circle class=W cx="38" cy="28" r="3"/><circle class=W cx="47" cy="28" r="3"/>',
+hand:'<path class=W d="M18 57V36l-8-9c3-5 8-3 11 1V12c0-5 7-5 7 0v12-16c0-5 7-5 7 0v16-13c0-5 7-5 7 0v15-8c0-5 7-5 7 0v21c0 9-4 12-6 18z"/><path class=S d="M24 44c6-4 13-4 19 0"/>',
+dice:'<path class=W d="m32 7 22 12v26L32 57 10 45V19z"/><path class=S d="M10 19l22 12 22-12M32 31v26"/><circle class=K cx="32" cy="19" r="4"/><circle class=K cx="17" cy="32" r="3"/><circle class=K cx="25" cy="44" r="3"/><circle class=K cx="43" cy="39" r="4"/>',
+table:'<ellipse class=W cx="32" cy="29" rx="25" ry="9"/><path class=K d="M28 36h8v15l10 6H18l10-6z"/><path class=A d="M26 13h12v11a6 5 0 0 1-12 0z"/>',
+rattle:'<path class=K d="M30 34h5l12 20-5 4z"/><circle class=W cx="27" cy="22" r="15"/><path class=A d="m27 11 3 8 8 0-6 5 2 8-7-5-7 5 2-8-6-5h8z"/>',
+helm:'<path class=W d="M12 30C12 5 52 5 52 30v18L32 58 12 48z"/><path class=K d="M17 29h30v7H35v14h-6V36H17z"/><path class=A d="M29 4h6v18h-6z"/>',
+crown:'<path class=A d="M8 18l13 12L32 10l11 20 13-12-5 32H13z"/><path class=K d="M13 44h38l-1 8H14z"/><circle class=W cx="32" cy="34" r="4"/>',
+beetle:'<path class=S d="M12 24l9 5M10 38h10M14 53l9-7M52 24l-9 5M54 38H44M50 53l-9-7M26 12l-6-6M38 12l6-6"/><ellipse class=K cx="32" cy="36" rx="15" ry="20"/><path class=A d="M31 22v32c-12-4-14-24 0-32zM34 22v32c12-4 14-24 0-32z"/>',
+hat:'<path class=K d="M20 42 30 8l17 8-6 5 5 21z"/><ellipse class=K cx="32" cy="45" rx="27" ry="8"/><path class=A d="M22 35c7 3 16 3 23 0l1 6c-8 3-18 3-26 0z"/>',
+scale:'<path class=S d="M32 9v42M12 18h40M12 18 5 36M12 18l7 18M52 18l-7 18M52 18l7 18"/><path class=W d="M3 36h18a9 9 0 0 1-18 0zM43 36h18a9 9 0 0 1-18 0z"/><path class=K d="M20 51h24v6H20z"/>',
+rock:'<path class=K d="M6 52 14 25l14-13 20 8 10 32z"/><path class=A d="m14 25 14-13 6 18-14 9zM34 30l14-10 6 20z"/>',
+rain:'<path class=W d="M6 32C6 6 58 6 58 32c-5-5-12-5-17 0-5-5-13-5-18 0-5-5-12-5-17 0z"/><path class=S d="M32 30v20c0 8-10 8-10 1M32 7v5"/>',
+badge:'<path class=A d="m32 5 8 9 12-1 0 12 8 8-8 8v12l-12-1-8 8-8-8-12 1V41l-8-8 8-8V13l12 1z"/><circle class=K cx="32" cy="33" r="12"/><path class=W d="m32 25 2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/>',
+heart:'<path class=A d="M32 55C-6 31 14 3 32 20 50 3 70 31 32 55z"/><path class=S d="M7 52 54 13M54 13l-10 1M54 13l-1 10"/>',
+paw:'<ellipse class=K cx="32" cy="43" rx="15" ry="12"/><circle class=K cx="13" cy="29" r="6"/><circle class=K cx="25" cy="17" r="7"/><circle class=K cx="40" cy="17" r="7"/><circle class=K cx="51" cy="29" r="6"/><ellipse class=A cx="32" cy="44" rx="8" ry="6"/>',
+fist:'<path class=W d="M10 24c0-6 9-6 10-1 0-8 10-8 11-1 0-7 10-7 11 0 1-5 11-5 11 2v16c0 9-8 11-8 17H20c0-7-10-9-10-18z"/><path class=S d="M20 24v11M31 23v12M42 23v12M12 39h21"/>',
+mask:'<path class=W d="M12 14c13-6 27-6 40 0 2 24-6 38-20 44C18 52 10 38 12 14z"/><path class=K d="M18 27c5-4 9-3 11 2-4 3-8 2-11-2zM46 27c-5-4-9-3-11 2 4 3 8 2 11-2zM23 41h18c-3 6-15 6-18 0z"/>',
+vase:'<path class=W d="M23 7h18l-3 10c18 8 16 28 2 40H24C10 45 8 25 26 17z"/><path class=A d="M13 32c12 5 26 5 38 0l-1 9c-11 4-25 4-36 0z"/>',
+helix:'<path class=S d="M18 6c0 26 28 26 28 52M46 6c0 26-28 26-28 52M21 15h22M21 49h22M27 25h10M27 39h10"/>',
+lamp:'<path class=S d="M24 13c0-10 16-10 16 0"/><path class=K d="M18 14h28v6H18zM16 50h32v7H16z"/><path class=A d="M20 20h24l3 30H17z"/><path class=W d="M32 27c8 9 6 18 0 18s-8-9 0-18z"/>',
+shoe:'<path class=A d="M10 26c8 8 18 5 24-6l9 8c6 8 12 10 13 16H28c-9 0-16-7-18-18z"/><path class=K d="M10 28v24h5V38zM28 44h28v5H28z"/>',
+wheel:'<circle class=K cx="32" cy="32" r="25"/><circle class=W cx="32" cy="32" r="17"/><path class=S d="M32 15v34M15 32h34M20 20l24 24M44 20 20 44"/><circle class=A cx="32" cy="32" r="6"/>',
+wing:'<path class=W d="M8 52C8 22 28 8 58 8c0 9-5 14-11 16 4 0 7 0 8 1-3 8-9 11-15 12 3 0 5 1 6 2-7 11-22 13-38 13z"/><path class=S d="M14 46c6-12 14-20 28-25M22 46c6-6 10-8 17-9"/>',
+snake:'<path class=S style="stroke-width:9" d="M12 52h28c14 0 14-15 0-15H25c-14 0-14-16 0-16h14"/><path class=K d="M36 13h13c10 0 10 16 0 16H36z"/><circle class=W cx="47" cy="19" r="3"/><path class=S d="M55 22h7"/>',
+tank:'<path class=S style="stroke-width:7" d="M36 24 60 15"/><path class=W d="M17 18h22l5 14H12z"/><rect class=K x="5" y="33" width="51" height="19" rx="9.500"/><circle class=A cx="16" cy="42" r="5"/><circle class=A cx="31" cy="42" r="5"/><circle class=A cx="46" cy="42" r="5"/>',
+tower:'<path class=W d="M20 57l3-35h18l3 35z"/><path class=K d="M17 9h7v6h5V9h7v6h5V9h7v15H17zM28 43h8v14h-8zM29 28h6v8h-6z"/>',
+castle:'<path class=W d="M10 57V26h44v31z"/><path class=K d="M7 12h6v6h4v-6h6v17H7zM41 12h6v6h4v-6h6v17H41zM26 57V45c0-8 12-8 12 0v12z"/><path class=A d="M32 7v19h-3V7l13 5-10 5z"/>',
+eye:'<path class=W d="M4 32C18 10 46 10 60 32 46 54 18 54 4 32z"/><circle class=A cx="32" cy="32" r="13"/><circle class=K cx="32" cy="32" r="7"/>',
+sword:'<path class=W d="M55 7 52 21 28 45l-8-8L44 12z"/><path class=K d="m13 34 18 18-5 5-18-18zM15 45l6 6-9 9-7-7z"/>',
+book:'<path class=W d="M6 14c10-4 19-3 26 3 7-6 16-7 26-3v37c-10-4-19-3-26 3-7-6-16-7-26-3z"/><path class=S d="M32 17v37M13 24c5-1 9 0 13 2M13 33c5-1 9 0 13 2M51 24c-5-1-9 0-13 2M51 33c-5-1-9 0-13 2"/>',
+moth:'<path class=A d="M30 30C20 6 4 8 6 24c1 9 9 11 14 11-8 4-8 18 3 18 6 0 8-9 8-15zM34 30C44 6 60 8 58 24c-1 9-9 11-14 11 8 4 8 18-3 18-6 0-8-9-8-15z"/><path class=S d="M32 20v34M32 20l-6-9M32 20l6-9"/>',
+star:'<circle class=S cx="32" cy="32" r="25"/><path class=W d="m32 9 6 17h18L42 37l5 17-15-10-15 10 5-17L8 26h18z"/>',
+gear:'<path class=K d="M27 5h10l2 8 7 3 7-4 7 8-5 7 2 7 7 3-3 9-8 1-4 6 1 8-9 3-6-6h-6l-6 6-9-3 1-8-4-6-8-1-3-9 7-3 2-7-5-7 7-8 7 4 7-3z"/><circle class=A cx="32" cy="32" r="12"/>',
+horn:'<path class=W d="M16 29C2 24 4 10 8 6c1 9 7 13 15 14zM48 29c14-5 12-19 8-23-1 9-7 13-15 14z"/><path class=K d="M17 20h30l-2 24-13 14-13-14z"/><path class=A d="M22 31l8 4-7 2zM42 31l-8 4 7 2z"/>',
+fan:'<path class=A d="M32 54 5 26C20 6 44 6 59 26z"/><path class=S d="M32 54 17 17M32 54V12M32 54l15-37"/><circle class=K cx="32" cy="54" r="5"/>',
+glass:'<path class=K d="M13 6h38v7H13zM13 51h38v7H13z"/><path class=W d="M18 13h28c0 11-9 14-10 19 1 5 10 8 10 19H18c0-11 9-14 10-19-1-5-10-8-10-19z"/><path class=A d="M23 20h18L32 31zM21 51c2-9 20-9 22 0z"/>',
+flower:'<path class=S d="M32 34v24M32 50c5-7 10-8 15-8"/><g class=A><circle cx="32" cy="13" r="8"/><circle cx="43" cy="21" r="8"/><circle cx="39" cy="33" r="8"/><circle cx="25" cy="33" r="8"/><circle cx="21" cy="21" r="8"/></g><circle class=K cx="32" cy="24" r="6"/>',
+moon:'<path class=W d="M42 6C18 6 8 22 10 36c3 18 24 26 40 14-18 0-28-24-8-44z"/><path class=A d="m47 20 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+mount:'<path class=K d="M3 55 26 14l11 18 6-9 18 32z"/><path class=W d="m26 14 8 13-6 5-5-4-5 1z"/>',
+flame:'<path class=A d="M33 4c4 15 20 20 18 36-1 26-38 25-38 1 0-10 7-13 8-21 6 3 7 7 7 11 6-7 8-16 5-27z"/><path class=W d="M32 32c9 10 9 22 0 22s-10-11 0-22z"/>',
+flag:'<circle class=K cx="32" cy="32" r="26"/><path class=A d="m32 8 5 13 12-7-5 13 13 5-13 5 5 13-12-6-5 13-5-13-12 6 5-13-13-5 13-5-5-13 12 7z"/><circle class=W cx="32" cy="32" r="8"/><path class=K d="M29 27h6v7h-6zM29 36h6v3h-6z"/>',
+lock:'<path class=S d="M20 28V18c0-16 24-16 24 0v10"/><rect class=K x="12" y="27" width="40" height="30" rx="6"/><circle class=A cx="32" cy="41" r="5"/>'};
+const F={Hablerie:'bubble',Pesce:'fish',Raven:'bird',Twins:'twins',Hand:'hand',Dice:'dice',Table:'table',Bambino:'rattle',Knight:'helm',King:'crown',Beetle:'beetle',Mage:'hat',Magus:'hat',Master:'hat',Lord:'hat',Hero:'hat',Balance:'scale',Basalt:'rock',Fuzz:'badge',Cupid:'heart',Beast:'paw',Gigas:'fist',Idol:'mask',Relic:'vase',Pot:'vase',Gene:'helix',Seeker:'lamp',Dancer:'shoe',Wheel:'wheel',Drive:'wheel',Eagle:'wing',Snake:'snake',Turret:'tank',Panzer:'tank',Tower:'tower',Castle:'castle',Cyclops:'eye',Sword:'sword',Musha:'sword',Book:'book',Papillon:'moth',Sigil:'star',Machine:'gear',Lexy:'gear',Dexy:'gear',Calocy:'gear',Garcy:'gear',Junecy:'gear',Okina:'fan',Sand:'glass',Nyogo:'flower',Mother:'moon',Giant:'mount'};
+const icon=e=>{if(e.ic)return e.ic;if(/^Rainy (Bro|Sis)/.test(e.n))return'rain';if(/Minotaur|Jotun/.test(e.n))return'horn';for(const w of e.n.split(' ').reverse())if(F[w])return F[w];return'flag'};
+const weak=e=>[...e.r].map((c,i)=>c=='w'?i:-1).filter(i=>i>=0);
+const tone=e=>e.g?'#f7c11a':weak(e).length?`var(--${EL[weak(e)[0]][1]})`:'#9c8d5c';
+const pic=e=>`<svg class="pic" style="--c:${tone(e)}" viewBox="-7 -7 78 78" aria-hidden="true">${I[icon(e)]}</svg>`;
+const st=document.createElement('style');st.textContent='.pic{--k:#1c1500}.pic .K{fill:var(--k)}.pic .W{fill:#fff7d1;stroke:var(--k);stroke-width:2.500}.pic .A{fill:#ffd93b;stroke:var(--k);stroke-width:2.500}.pic .S{fill:none;stroke:var(--k);stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}';document.head.append(st);
+const tag=(i,t)=>`<span class="el" style="--c:var(--${EL[i][1]})">${t||EL[i][0]}</span>`;
+const wk=e=>weak(e).map(i=>tag(i)).join('')||(e.m?tag(7,'Almighty'):'<span>No weakness</span>');
+let S={d:1,f:3,all:0,done:{},ck:{},link:'magician',rank:{},m:4,w:-1,dun:'yc',sort:'l',best:0,day:419,kf:'All',sport:'',cult:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('p4gGuide')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('p4gGuide',JSON.stringify(S))}catch(e){}};
+const ok=i=>S.all||i<=S.d,cap=()=>S.all?9999:D[S.d][3],dn=i=>ok(i)?D[i][1]:'Dungeon '+i,di=k=>D.findIndex(d=>d[0]==k);
+const date=n=>{const m=Math.floor(n/100);return['January','February','March','April','May','June','July','August','September','October','November','December'][(m-1)%12]+' '+n%100};
+ENEMIES.forEach((e,i)=>e.id='e'+i);B.forEach((b,i)=>b.id='b'+i);
+
+let page=0,shown=[];
+// choose the row count that gives the biggest tiles, then share the tiles out so every row is full
+function fit(){
+ const el=$('mini'),W=el.clientWidth,H=el.clientHeight,n=shown.length;if(!n){el.innerHTML='<p>Nothing listed for this floor.</p>';return}
+ let R=1,best=0;for(let r=1;r<=Math.min(n,5);r++){const v=Math.min(W/Math.ceil(n/r),H/r*1.05);if(v>best){best=v;R=r}}
+ const mw=W/Math.ceil(n/R)-8,rw=mw>(H/R-8)*1.3&&H/R<190;let i=0,out='';for(let r=0;r<R;r++){const c=Math.ceil((n-i)/(R-r)),w=W/c-8,h=H/R-8,lg=!rw&&h>180&&w>125,mx=lg?3:2;
+  const p=rw?Math.min(h-20,mw*(mw<170?.3:.4),96):Math.max(36,Math.min(h-(lg?122:w<120?88:72),w*.7,150));
+  out+=`<div>${shown.slice(i,i+c).map(e=>`<button data-o="${e.id}" class="${lg?'lg':rw?'rw':''}" style="--p:${Math.round(p)}px${e.tip?';box-shadow:inset 0 0 0 3px #ffd900':''}">${pic(e)}<span class="tx">${esc(e.n)}${lg?`<small>Level ${e.l} · ${e.h.toLocaleString('en')} HP</small>`:''}<span class="pips">${weak(e).length>mx?weak(e).slice(0,mx-1).map(i=>tag(i)).join('')+`<span>+${weak(e).length-mx+1}</span>`:wk(e)}</span></span></button>`).join('')}</div>`;i+=c}
+ el.innerHTML=out}
+let fw=0;const fitRO=new ResizeObserver(()=>{const w=$('mini').clientWidth;if(w!=fw){fw=w;fit()}});fitRO.observe($('mini'));
+function tv(){
+ const [k,n,max]=D[S.d];S.f=Math.min(Math.max(1,S.f),max);
+ const here=ENEMIES.filter(e=>e.a[k]&&e.a[k][0].includes(S.f)),bs=B.filter(b=>b.d==k&&b.f==S.f&&b.kind!='Optional'&&!(k=='mm'&&0));
+ $('scd').textContent=n;$('scn').textContent=here.length+bs.length+(here.length+bs.length==1?' Shadow':' Shadows');$('fno').textContent='Floor '+S.f;
+ $('fdn').disabled=S.f<=1;$('fup').disabled=S.f>=max;
+ const all=[...bs,...here],np=Math.max(1,Math.ceil(all.length/12));page=Math.min(page,np-1);
+ $('pg').classList.toggle('one',np<2);$('pn').textContent=`${page+1} of ${np}`;$('pp').disabled=!page;$('px').disabled=page>=np-1;
+ const per=Math.ceil(all.length/np);shown=all.slice(page*per,page*per+per);fit();
+ const c=[0,1,2,3,4,5,6].map(i=>[i,here.concat(bs).filter(e=>e.r[i]=='w').length]).sort((a,b)=>b[1]-a[1]),mx=c[0][1]||1;
+ $('bring').innerHTML='<b>Best to bring on this floor</b>'+c.map(([i,v])=>`<div class="${v?'':'zero'}" style="--c:var(--${EL[i][1]})"><span>${EL[i][0]}</span><i style="width:${v?v/mx*100:100}%"></i><span>${v?v+' weak':'none'}</span></div>`).join('')+(S.d==1?'<small>Izanagi has electricity, Yosuke has wind, Chie has ice. For fire, use a Persona with Agi or Firecrackers.</small>':'');
+}
+const flick=()=>{const s=$('scr');s.classList.remove('flick');void s.offsetWidth;s.classList.add('flick')};
+function fill(){
+ $('dsel').innerHTML=D.map((d,i)=>`<option value="${i}">${ok(i)?esc(d[1]):'Dungeon '+i+' (hidden, pick when you get there)'}</option>`).join('');$('dsel').value=S.d;
+ if(!ok(di(S.dun))&&S.dun!='any')S.dun=D[S.d][0];
+ $('dun').innerHTML='<option value="any">All reached dungeons</option>'+D.map((d,i)=>ok(i)?`<option value="${d[0]}">${esc(d[1])}</option>`:'').join('');$('dun').value=S.dun;$('sort').value=S.sort;
+ $('spoil').textContent=S.all?'Hide later dungeons again':'Show everything, spoilers included';
+}
+function list(){
+ $('wf').innerHTML='<span>Weak to</span>'+[-1,0,1,2,3,4,5,6,9].map(i=>`<button class="btn" data-w="${i}" aria-pressed="${S.w==i}">${i<0?'Anything':i==9?'No weakness':EL[i][0]}</button>`).join('');
+ const q=$('q').value.trim().toLowerCase();
+ let r=ENEMIES.filter(e=>(S.dun=='any'?Object.keys(e.a).some(k=>ok(di(k))):e.a[S.dun])&&(S.w<0||(S.w==9?!weak(e).length:e.r[S.w]=='w'))&&(!q||e.n.toLowerCase().includes(q)));
+ r.sort((a,b)=>S.sort=='n'?a.n.localeCompare(b.n):S.sort=='x'?b.x-a.x:a.l-b.l);
+ const hid=q?ENEMIES.filter(e=>e.n.toLowerCase().includes(q)).length-r.length:0;
+ $('count').textContent=r.length+(r.length==1?' Shadow':' Shadows')+(hid>0?`, and ${hid} more outside these filters or in dungeons you have not reached`:'');
+ $('list').innerHTML=r.map(e=>`<button class="card${S.done[e.n]?' done':''}" data-o="${e.id}">${pic(e)}<b>${esc(e.n)}</b><small>Level ${e.l} · ${e.h} HP${e.g?' · rare':''}${e.rain?' · rain only':''}</small><span class="wk">${wk(e)}</span></button>`).join('');
+}
+const peek={};
+function bosses(){
+ const ds=D.map((d,i)=>i).filter(ok).reverse();
+ $('blist').innerHTML=ds.map(i=>{const k=D[i][0];return`<h3 style="margin:22px 0 10px">${esc(D[i][1])}</h3><div class="grid bosses">`+B.filter(b=>b.d==k).map(b=>{
+  if(!S.all&&i==S.d&&b.f>S.f&&!peek[b.id])return`<button class="card boss veil" data-p="${b.id}"><svg class="pic" style="--c:#c9a92a" viewBox="-7 -7 78 78" aria-hidden="true">${I.lock}</svg><b>Floor ${b.f}: ${b.kind=='Optional'?'optional boss':b.kind=='Mini boss'?'mini boss':b.kind=='Summon'?'boss helper':'boss'}</b><small>Covered. Tap to see the name and weakness.</small></button>`;
+  return`<button class="card boss" data-o="${b.id}">${pic(b)}<b>${esc(b.n)}</b><small>${b.kind} · floor ${b.f} · level ${b.l} · ${b.h.toLocaleString('en')} HP</small><span class="wk">Weak to ${wk(b)}</span><p>${esc(b.tip)}</p></button>`}).join('')+'</div>'}).join('')+(S.all||S.d>=D.length-1?'':`<p style="margin-top:22px">Later dungeons appear here when you change your place in the story.</p>`);
+}
+function open_(id){
+ const e=[...ENEMIES,...B].find(x=>x.id==id);if(!e)return;let hp=100,dead=0;
+ const where=e.d&&!Array.isArray(e.d)?`${dn(di(e.d))}, floor ${e.f}`:Object.entries(e.a).filter(([k])=>ok(di(k))).map(([k,[f,s]])=>dn(di(k))+(f.length?', floors '+f.join(', '):'')+(s?(f.length?' and summoned':', summoned only'):'')).join('; ');
+ const x=$('dlg');
+ x.innerHTML=`<div class="top"><button class="btn x" id="cl" aria-label="Close">✕</button><span id="mon2">${pic(e)}</span><div><h2 id="dn">${esc(e.n)}</h2><p>Level ${e.l} · ${e.h.toLocaleString('en')} HP</p><div class="hp"><i id="hp" style="width:100%"></i></div></div></div>
+ <div class="in"><p id="msg" aria-live="polite">Tap an element to try a practice hit.</p><div class="aff">${EL.map((l,i)=>{const c=e.r[i],h=i==7&&e.m;return`<button data-h="${i}" class="${c=='w'||h?'w':''}" style="--c:var(--${l[1]})"><b>${l[0]}</b>${h?e.m/100+'x damage':WORD[c]}</button>`}).join('')}</div>
+ <dl>${e.tip?`<dt>How to win</dt><dd>${esc(e.tip)}</dd>`:''}${e.g?'<dt>How to win</dt><dd>It runs away, so strike first. Damage items work well: three Ball Lightnings in a row are the usual way to beat the first one.</dd>':''}<dt>Found</dt><dd>${esc(where)}${e.g?' (rare)':''}${e.rain?' (rainy days)':''}${e.chest?' (from chests)':''}</dd>${e.k&&e.k.length?`<dt>Uses</dt><dd>${esc(e.k.join(', '))}</dd>`:''}${Array.isArray(e.d)&&e.d.length?`<dt>Drops</dt><dd>${esc(e.d.join(', '))}</dd>`:''}${e.x?`<dt>EXP</dt><dd>${e.x.toLocaleString('en')}</dd>`:''}</dl>
+ <a class="btn see" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('Persona 4 Golden "'+e.n.replace(' (forest)','')+'" shadow')}">See what it looks like in the game</a> <button class="btn" id="dn2" aria-pressed="${!!S.done[e.n]}">${S.done[e.n]?'Defeated ✓':'Mark as defeated'}</button></div>`;
+ $('cl').onclick=()=>x.close();
+ $('dn2').onclick=()=>{S.done[e.n]=S.done[e.n]?0:1;save();$('dn2').setAttribute('aria-pressed',!!S.done[e.n]);$('dn2').textContent=S.done[e.n]?'Defeated ✓':'Mark as defeated';list()};
+ x.querySelector('.aff').onclick=v=>{const b=v.target.closest('[data-h]');if(!b)return;const i=+b.dataset.h,c=e.r[i],big=i==7&&e.m;
+  if(dead){hp=100;dead=0}
+  const [dmg,t]=big?[60,'Huge damage! The game never labels this one.']:{w:[48,'Weak! Knocked down. You get 1 More.'],'-':[17,'Normal damage. No knockdown.'],s:[7,'Resisted. Barely a scratch.'],n:[0,'Blocked. No damage at all.'],r:[0,'Reflected! That one hits you instead.'],d:[-20,'Absorbed! You just healed it.']}[c];
+  hp=Math.min(100,Math.max(0,hp-dmg));$('hp').style.width=hp+'%';$('msg').textContent=hp?t:'Defeated! Tap again to restart.';dead=!hp;
+  if(dmg>0){const m=$('mon2').firstChild;m.classList.remove('shake');void m.getBoundingClientRect();m.classList.add('shake')}};
+ if(!x.open)x.showModal();
+}
+function choices(){
+ const c=cap(),s=STORY.map((r,i)=>[r,i]).filter(([r])=>r[0]<=c),h=STORY.length-s.length;
+ $('story').innerHTML=s.map(([r,i])=>`<label class="tick" for="s${i}"><input type="checkbox" id="s${i}" data-c="s${i}" ${S.ck['s'+i]?'checked':''}><span><small>${date(r[0])} · ${r[1]}</small><strong>${r[2]}</strong><span class="up">${/path/.test(r[3])?r[3]:r[3]+' up'}</span></span></label>`).join('')+(h?`<p style="margin-top:12px">${h} later choices are hidden, including the ones that decide your ending. They appear as you move on. Keep a separate save on December 3.</p>`:'');
+ const M=[4,5,6,7,9,10,11,12,1,2],N=['','Jan','Feb','','Apr','May','Jun','Jul','','Sep','Oct','Nov','Dec'];
+ $('mon').innerHTML=M.map(m=>`<button class="btn" data-m="${m}" aria-pressed="${S.m==m}">${N[m]}</button>`).join('');
+ $('cls').innerHTML=CLASS[S.m].map(([d,a])=>{const k='c'+d;return`<label class="tick" for="${k}"><input type="checkbox" id="${k}" data-c="${k}" ${S.ck[k]?'checked':''}><span><small>${N[S.m]} ${d.split('/')[1].replace('*','')}${d.includes('*')?' · exam':''}</small><strong>${esc(a)}</strong></span></label>`}).join('');
+ $('stats').innerHTML=STATS.map(([n,r,h])=>`<div class="stat"><b>${n}</b><div class="rungs">${r.map(([w,p])=>`<span><b>${p}</b>${w}</span>`).join('')}</div><p>${h}</p></div>`).join('');
+}
+function links_(){
+ const c=cap(),v=LINKS.filter(l=>l.s<=c&&!(S.sport&&l.a=='Strength'&&l.id!=S.sport)&&!(S.cult&&l.a=='Sun'&&l.id!=S.cult)),h=LINKS.filter(l=>l.s>c).length;if(!v.find(l=>l.id==S.link))S.link=v[0]?v[0].id:'';
+ $('who').innerHTML=v.map(l=>`<button class="btn" data-l="${l.id}" aria-pressed="${S.link==l.id}">${l.n}<small>${l.a}</small></button>`).join('')+(h?`<span style="align-self:center">${h} more unlock later</span>`:'');
+ const l=v.find(l=>l.id==S.link);if(!l){$('link').innerHTML='<p>Social links open on April 16.</p>';return}
+ const i=Math.min(S.rank[l.id]||0,l.k.length-1),[r,n,qs]=l.k[i];
+ $('link').innerHTML=`<h3>${l.n}, ${l.a} arcana</h3><p>${esc(l.t)}</p>${(w=>`${w[0]?`<div class="week" role="img" aria-label="Usually free on ${[...w[0]].map(x=>DAY[x]).join(', ')}">${DAY.map((x,j)=>`<span class="${w[0].includes(j)?'on':''}">${x}</span>`).join('')}</div>`:''}<dl style="margin:12px 0"><dt>Where</dt><dd>${w[2]}</dd><dt>${w[0]?'In rain':'When'}</dt><dd>${w[1]}</dd><dt>Finish by</dt><dd>${w[3]}</dd></dl>${w[4]?`<p><span class="kind" style="--c:#d9222f">Deadline</span>${w[4]}</p>`:''}`)(W[l.id])}<b>Which rank are you going for?</b><div class="ranks">${l.k.map((k,j)=>`<button class="btn ${j<i?'past':''}" data-r="${j}" aria-pressed="${j==i}">${k[0]}${/^(Romance|Friends|Other route)/.test(k[1])?' '+k[1].match(/^(Romance|Friends|Other route)/)[0].toLowerCase():''}</button>`).join('')}</div>
+ <h3>Reaching rank ${r}</h3>${n?`<p style="margin:6px 0 0">${esc(n)}.</p>`:''}${qs.map(([q,a,p])=>`<div class="say"><q>${esc(q)}</q><div class="a">${a.length?a.map(([t,rq,lo])=>`<span class="pick${lo?' alt':''}">${esc(t)}<small>+${lo||p}${rq?' · '+esc(rq):''}</small></span>`).join(''):'<span class="any">Any answer. It does not change your points.</span>'}</div></div>`).join('')}
+ ${i<l.k.length-1?'<button class="btn on" data-next="1">Rank reached, show the next one</button>':''}`;
+}
+let Z=null,tm=0;
+function qstart(){Z=null;clearInterval(tm);const p=ENEMIES.filter(e=>Object.keys(e.a).some(k=>ok(di(k)))&&!e.g);
+ $('quiz').innerHTML=`<svg class="pic" style="--c:#ffd900" viewBox="-7 -7 78 78" aria-hidden="true">${I.flag}</svg><p class="big" style="font-size:24px">Best score: ${S.best}</p><button class="btn" id="go">Start</button>`;
+ $('go').onclick=()=>{Z={p:p.slice().sort(()=>Math.random()-.5).slice(0,10),i:0,s:0,k:0};qnext()}}
+function qnext(){
+ if(Z.i>=Z.p.length){const nb=Z.s>S.best;if(nb){S.best=Z.s;save()}
+  $('quiz').innerHTML=`<p class="big" style="font-size:34px">${Z.s} points</p><p>${Z.k} of ${Z.p.length} correct${nb?', a new best':''}</p><button class="btn" id="go">Play again</button>`;$('go').onclick=()=>{qstart();$('go').click()};return}
+ const e=Z.p[Z.i],o=[1,2,3,4,0,9];let t=100,over=0;
+ if(weak(e).some(i=>i>4)&&!weak(e).some(i=>i<5))o[4]=weak(e)[0];
+ const hide={...e,r:'--------'};
+ $('quiz').innerHTML=`<p>Shadow ${Z.i+1} of ${Z.p.length} · ${Z.s} points</p><div class="time"><i id="tb"></i></div>${pic(hide)}<h3>${esc(e.n)}</h3><p id="qm" aria-live="polite">What is it weak to?</p><div class="opts">${o.map(i=>`<button data-a="${i}" style="--c:${i==9?'#6d6338':`var(--${EL[i][1]})`}">${i==9?'No weakness':EL[i][0]}</button>`).join('')}</div>`;
+ const good=i=>i==9?!weak(e).length:e.r[i]=='w';
+ const end=a=>{if(over)return;over=1;clearInterval(tm);const y=a!=null&&good(a);if(y){Z.k++;Z.s+=50+Math.round(t/2)}
+  $('qm').textContent=(a==null?'Time is up. ':y?'Correct! ':'Not that one. ')+(weak(e).length?'Weak to '+weak(e).map(i=>EL[i][0].toLowerCase()).join(', ')+'.':'It has no weakness.');
+  document.querySelectorAll('.opts button').forEach(b=>b.classList.add(good(+b.dataset.a)?'yes':'no'));
+  const n=document.createElement('button');n.className='btn';n.textContent=Z.i==Z.p.length-1?'See score':'Next';n.onclick=()=>{Z.i++;qnext()};$('quiz').append(n);n.focus()};
+ $('quiz').querySelector('.opts').onclick=v=>{const b=v.target.closest('[data-a]');if(b)end(+b.dataset.a)};
+ clearInterval(tm);tm=setInterval(()=>{t-=1;$('tb')&&($('tb').style.width=t+'%');if(t<=0)end(null)},100);
+}
+const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+// weekly schedule per link: days free, rain, where, finish by, warning
+const W={magician:['01456','No','Classroom Building 2F, or Junes on days off','Early February'],chariot:['1246','No','School roof, or Shopping District North on days off','Early February'],
+aeon:['036','No','Shopping District South (Velvet Room)','December 22','Finish by December 22. Sources give dates from December 22 to 31, and a time skip can cut it short. Maxing this link unlocks extra content late in the game.'],
+kou:['246','No','Classroom Building 2F or the gym exit','End of January'],daisuke:['246','No','Classroom Building 2F or the gym exit','End of January'],
+yumi:['124','Yes','Practice Building 1F or Classroom Building 2F','Early February'],ayane:['124','Yes','Practice Building 1F or Classroom Building 2F','Early February'],
+moon:['345','No','Classroom Building 1F','Early February'],temperance:['156','No','Bus stop in Shopping District South','Early February'],
+justice:['','Evenings','Living room at home','October 31','Finish by October 31. A few sources allow a couple of extra days, but do not count on it.'],
+hermit:['0123456','Yes','Shopping District Shrine','Early February'],
+hierophant:['','Evenings','Living room at home','October 31','Finish by October 31. He is mostly free once the current dungeon is cleared, and never on the same evening as Nanako.'],
+jester:['','Set dates only','Junes by day, Shopping District South in the evening','November 1','Reach rank 6 by November 1. He only appears on set dates, so check the calendar.'],
+priestess:['1234','No','Classroom Building 1F, or Shopping District South on days off','Early February'],empress:['0123456','Yes','Velvet Room','Early February'],
+devil:['345','Yes','Bus stop in Shopping District South, evenings','Early February'],tower:['246','Yes','Bus stop in Shopping District South, evenings','Early February'],
+hanged:['1234','No','Shopping District North','Early February'],emperor:['0346','No','Practice Building 1F, or Shopping District North on days off','Early February'],
+death:['0','No','Samegawa Riverbank, holidays too','Early February'],lovers:['056','No','Classroom Building 1F, or Shopping District South on days off','Early February'],
+fortune:['01236','Sometimes','Classroom Building 1F, or Samegawa Flood Plain on days off','Early February']};
+const KC={Opens:'#128a4c',Deadline:'#d9222f',Exams:'#44306b',Event:'#1b6fae'};
+// key dates: start, end, kind, text, always visible (no spoiler)
+const KEY=[[416,0,'Opens','Yosuke’s link starts by itself.'],[418,0,'Opens','Chie’s link starts by itself. Marie’s starts in the Velvet Room.'],[419,0,'Opens','Sports clubs open. Joining starts Kou or Daisuke’s link.',1],[423,0,'Opens','Part-time jobs open. The daycare job, done twice, starts Eri’s link.',1],[425,0,'Opens','Culture clubs open. Joining starts Yumi or Ayane’s link.',1],[429,0,'Deadline','Last day to clear Yukiko’s Castle. Missing it is a game over.'],[503,0,'Opens','Nanako’s link starts by itself.'],[505,0,'Opens','The Fox’s link starts by itself.'],[506,0,'Opens','Talk to Dojima at home in the evening to start his link.'],[509,511,'Exams','Midterms. Good results give link points and gifts.',1],[513,0,'Opens','Talk to Adachi at Junes to start his link.'],[517,0,'Opens','Yukiko’s link starts by itself.'],[519,0,'Opens','Margaret’s link opens in the Velvet Room, with Knowledge level 3.'],[525,0,'Opens','Hospital job (Diligence 3) starts Sayoko’s link. Tutor job (Understanding 5) starts Shu’s.'],
+[604,0,'Deadline','Last day to clear Steamy Bathhouse.'],[608,0,'Opens','Naoki can be found at school. Needs Understanding level 3.'],[609,0,'Opens','Ask at school about Kanji to start his link.'],[617,618,'Event','Camping trip. No free time.'],[709,0,'Deadline','Last day to clear Marukyu Striptease.'],[719,723,'Exams','Final exams.',1],[723,0,'Opens','Rise’s link starts by itself.'],[812,0,'Deadline','Last day to clear Void Quest.'],[815,821,'Event','Junes work, then the summer festival.'],[908,910,'Event','School trip. No free time.'],[1005,0,'Deadline','Last day to clear Secret Laboratory.'],[1014,1019,'Exams','Midterms, with Sunday the 16th free.',1],[1021,0,'Opens','Naoto’s link opens. Needs Knowledge and Courage level 5.'],[1027,1030,'Event','Culture festival and inn stay.'],
+[1031,0,'Deadline','Finish Nanako’s and Dojima’s links.',1],[1101,0,'Deadline','Reach rank 6 with Adachi.',1],[1120,0,'Deadline','Last day to clear Heaven.'],[1128,1202,'Exams','Final exams.',1],[1203,0,'Deadline','Make a separate save before this evening. Your answers decide the ending.',1],[1222,0,'Deadline','Finish Marie’s link by now to be safe.',1],[1224,0,'Deadline','Last day to clear Magatsu Inaba. Clearing it on the 23rd or 24th skips to the 25th.'],[1405,0,'Deadline','Last free day of the school year for most links.',1],[1406,1410,'Exams','Advancement exams.',1],[1413,0,'Event','Hollow Forest, if Marie’s link is maxed.'],[1520,0,'Event','Final day. Pick the option to keep going for the true ending.']];
+const seen=k=>k[4]||k[0]<=cap(),kon=(k,d)=>d>=k[0]&&d<=(k[1]||k[0]);
+const who=i=>{const a=CALIDS[i],id=a=='strength'?(S.sport||'kou'):a=='sun'?(S.cult||'yumi'):a=='hangedman'?'hanged':a,l=LINKS.find(l=>l.id==id);return l&&l.s<=cap()?[id,a=='strength'&&!S.sport?'Kou or Daisuke':a=='sun'&&!S.cult?'Yumi or Ayane':l.n]:null};
+function cal(){
+ const ms=[4,5,6,7,8,9,10,11,12,13,14,15],m=Math.floor(S.day/100);
+ $('cm').innerHTML=ms.map(x=>`<button class="btn" data-cm="${x}" aria-pressed="${x==m}">${MN[(x-1)%12+1]}</button>`).join('');
+ const y=m>12?2012:2011,mm=(m-1)%12,first=new Date(y,mm,1).getDay(),n=new Date(y,mm+1,0).getDate();
+ $('cal').innerHTML=DAY.map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat(first)+Array.from({length:n},(_,i)=>{const d=m*100+i+1,c=CAL[d],ks=[...new Set(KEY.filter(k=>seen(k)&&kon(k,d)).map(k=>k[2]))];
+  return`<button data-day="${d}" class="${!c||c[2]?'off':c[1]?'rn':''}" aria-pressed="${d==S.day}" aria-label="${date(d)}${c&&c[1]?', rain':''}">${i+1}<i>${ks.map(k=>`<b style="--c:${KC[k]}"></b>`).join('')}</i></button>`}).join('');
+ const d=S.day,c=CAL[d],ks=KEY.filter(k=>seen(k)&&kon(k,d)),ev=(t,w)=>t?`<p>${t=='-'?'No free time':d<=cap()||/Midterms|Finals|Exams/.test(t)?(t=='Storyline'?'Story event':esc(t)):'Something is planned'}${w}.</p>`:'';
+ const ppl=(a,t)=>{const v=a.map(who),h=v.filter(x=>!x).length,s=v.filter(Boolean);return`<b>${t}</b><div class="names">${s.map(([id,n])=>`<button data-go="${id}">${n}</button>`).join('')}${h?`<span>${h} not met yet</span>`:''}${v.length?'':'<span>Nobody listed</span>'}</div>`};
+ $('day').innerHTML=`<h3>${date(d)}${c?', '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][c[0]]:''}</h3>`+ks.map(k=>`<p style="margin:10px 0 0"><span class="kind" style="--c:${KC[k[2]]}">${k[2]}</span>${k[3]}</p>`).join('')+(c?`<p style="margin:10px 0">${c[1]?'Rainy, so anyone who does not go out in the rain is left off':'No rain'}</p>`+(c[2]?ev(c[2],' during the day'):ppl(c[1]?c[4].filter(i=>{const n={strength:'kou',sun:'yumi',hangedman:'hanged'}[CALIDS[i]]||CALIDS[i];return W[n][1]!='No'}):c[4],'Free after school or in the daytime'))+(c[3]?ev(c[3],' in the evening'):ppl(c[5],'Free in the evening, or phoning to go out'))+'<p style="margin:0;font-size:14px">The Fox and Margaret are free almost any day, so they are not listed.</p>':'<p style="margin-top:10px">The story skips this day or has not started yet.</p>');
+ const kk=['All','Opens','Deadline','Exams','Event'],L=KEY.filter(k=>seen(k)),h=KEY.length-L.length;
+ $('kf').innerHTML=kk.map(k=>`<button class="btn" data-kf="${k}" aria-pressed="${(S.kf||'All')==k}">${{All:'All',Opens:'Link starts',Deadline:'Deadlines',Exams:'Exams',Event:'Events'}[k]}</button>`).join('');
+ $('kd').innerHTML=L.filter(k=>(S.kf||'All')=='All'||k[2]==S.kf).map(k=>`<div class="kd"><b>${date(k[0]).replace(/^(...)\w*/,'$1')}${k[1]?' to '+(Math.floor(k[1]/100)==Math.floor(k[0]/100)?k[1]%100:date(k[1]).replace(/^(...)\w*/,'$1')):''}</b><span><span class="kind" style="--c:${KC[k[2]]}">${k[2]}</span>${k[3]}</span></div>`).join('')+(h?`<p style="margin:12px 0 0">${h} later dates are hidden to avoid spoilers.</p>`:'');
+}
+const CL=[['sport','kou','Basketball','Kou','Tue, Thu, Sat, some Wed','Cancelled','Diligence','Kou’s story comes first.','You want Kou’s story. Two of the three books from Sunday outings depend on your rank, so they are easier to miss.'],['sport','daisuke','Soccer','Daisuke','Tue, Thu, Sat, some Wed','Cancelled','Diligence','Daisuke’s story comes first.','You want every book. The Sunday outings that give them are not tied to your rank.'],
+['cult','yumi','Drama','Yumi','Mon, Tue, Thu','Still meets','Expression','A family story. It splits into friendship or romance at rank 10.','You like a heavier, more dramatic story.'],['cult','ayane','Music','Ayane','Mon, Tue, Thu','Still meets','Expression','A shy player finds her confidence. It splits into friendship or romance at rank 8.','You like a gentler story. Some answers also raise a stat.']];
+function clubs(){for(const g of['sport','cult'])$(g).innerHTML=CL.filter(c=>c[0]==g).map(c=>`<div class="panel club ${S[g]==c[1]?'sel':''}"><h3>${c[2]}</h3><dl><dt>Friend</dt><dd>${c[3]}</dd><dt>Meets</dt><dd>${c[4]}</dd><dt>In rain</dt><dd>${c[5]}</dd><dt>Raises</dt><dd>${c[6]}, 3 points each practice</dd><dt>Story</dt><dd>${c[7]}</dd><dt>Pick it if</dt><dd>${c[8]}</dd></dl><button class="btn ${S[g]==c[1]?'on':''}" data-club="${g}:${c[1]}" aria-pressed="${S[g]==c[1]}">${S[g]==c[1]?'Joined ✓':'I joined this one'}</button></div>`).join('')}
+const V=['enemies','bosses','choices','links','calendar','clubs','quiz'];
+function route(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'enemies';V.forEach(v=>$('v-'+v).hidden=v!=h);
+ document.querySelectorAll('.tabs a').forEach(a=>a.hash=='#'+h?(a.setAttribute('aria-current','page'),a.parentNode.scrollLeft=a.offsetLeft-60):a.removeAttribute('aria-current'));
+ if(h=='quiz'){if(!Z)qstart()}else{clearInterval(tm);Z=null}}
+function all(){fill();tv();list();bosses();choices();links_();cal();clubs();save()}
+$('dsel').onchange=e=>{S.d=+e.target.value;S.f=1;page=0;S.dun=D[S.d][0];all();flick();if(!$('v-quiz').hidden)qstart()};
+$('pp').onclick=()=>{page--;tv();flick()};$('px').onclick=()=>{page++;tv();flick()};
+$('fdn').onclick=()=>{page=0;S.f--;tv();bosses();save();flick()};$('fup').onclick=()=>{page=0;S.f++;tv();bosses();save();flick()};
+$('q').oninput=list;$('dun').onchange=e=>{S.dun=e.target.value;list();save()};$('sort').onchange=e=>{S.sort=e.target.value;list();save()};
+$('spoil').onclick=()=>{S.all=S.all?0:1;all()};
+$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+document.addEventListener('click',v=>{const g=a=>v.target.closest('['+a+']');let b;
+ if(b=g('data-o'))open_(b.dataset.o);else if(b=g('data-p')){peek[b.dataset.p]=1;bosses()}
+ else if(b=g('data-w')){S.w=+b.dataset.w;list();save()}else if(b=g('data-m')){S.m=+b.dataset.m;choices();save()}
+ else if(b=g('data-l')){S.link=b.dataset.l;links_();save()}else if(b=g('data-r')){S.rank[S.link]=+b.dataset.r;links_();save()}
+ else if(b=g('data-cm')){S.day=+b.dataset.cm*100+(+b.dataset.cm==4?18:1);cal();save()}else if(b=g('data-day')){S.day=+b.dataset.day;cal();save()}
+ else if(b=g('data-kf')){S.kf=b.dataset.kf;cal();save()}else if(b=g('data-go')){S.link=b.dataset.go;links_();save();location.hash='links'}
+ else if(b=g('data-club')){const[k,i]=b.dataset.club.split(':');S[k]=S[k]==i?'':i;clubs();links_();cal();save()}
+ else if(g('data-next')){S.rank[S.link]=(S.rank[S.link]||0)+1;links_();save()}});
+document.addEventListener('change',v=>{const k=v.target.dataset.c;if(k){S.ck[k]=v.target.checked?1:0;save()}});
+addEventListener('hashchange',()=>{route();document.querySelector('.tabs').scrollIntoView()});
+const start=d=>{if(d&&d.S)Object.assign(S,d.S);all();route()},hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}</script></body></html>
