@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>P4G shadow guide</title>
-<meta name="claude:search" content="An interactive fan guide to Persona 4 Golden on a bright yellow page with a retro television. Turn the channel to your dungeon floor to see which Shadows appear and what they are weak to, practise hits on them, check boss affinities, look up dialogue choices, social link answers and classroom answers, check a calendar of who is free each day and key deadlines, compare school clubs, and play a timed weakness quiz. Later dungeons stay hidden until you reach them. Also a bestiary, walkthrough companion or cheat sheet.">
+<meta name="claude:search" content="An interactive fan guide to Persona 4 Golden on a bright yellow page with a retro television. Turn the channel to your dungeon floor to see which Shadows appear and what they are weak to, practise hits on them, check boss affinities, look up dialogue choices, social link answers and classroom answers, check a calendar of who is free each day and key deadlines, compare school clubs, track part-time job shifts, read tips for each dungeon floor, and play a timed weakness quiz. Later dungeons stay hidden until you reach them. Also a bestiary, walkthrough companion or cheat sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Barlow:wght@500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--y:#ffd900;--y2:#ffc400;--ink:#1c1500;--card:#fffbe6;--red:#d9222f;--dim:#5a4a10;
@@ -46,6 +46,9 @@ button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}[hid
 .mini button:hover{background:rgba(255,255,255,.24)}.mini .pic{width:var(--p);height:var(--p);flex:none}
 .pips{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.pips .el{font-size:13px;padding:0 6px}.lg .pips .el{font-size:14px;padding:1px 9px}
 @container (max-width:520px){.mini{height:500px;gap:6px}.mini div{gap:6px}.mini button{padding-inline:3px;font-size:13px}.mini .lg{font-size:16px}.pg:not(.one)+#scn{display:none}}
+.tt{display:flex;flex:none;gap:5px}.tt .btn{color:#fff;background:none;border-color:rgba(255,255,255,.45);min-height:36px;padding:0 12px;font-size:15px}.tt .btn[aria-pressed=true]{background:var(--y);color:var(--ink);border-color:var(--y)}#scd{text-align:right}
+.tips{height:410px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;position:relative;z-index:1}.tips div{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 14px}.tips b{color:var(--y);font-size:16px;line-height:1.3}.tips span{font-weight:500;line-height:1.35}
+@container (max-width:520px){.tips{height:500px;gap:6px}.tips div{padding:4px 11px}.tips b{font-size:15px}.tips span{font-size:14px;line-height:1.3}#scd{display:none}.scr header{justify-content:space-between}}
 .knobs{display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--y)}
 .knobs .btn{background:var(--y);color:var(--ink)}.knobs .big{font-size:22px;margin-inline:auto}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tv{margin-top:48px;padding:12px}.scr{padding:10px}}
@@ -54,7 +57,7 @@ button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}[hid
 <div class="wrap"><div><div class="ctl"><label for="dsel">Where are you in the story?<select id="dsel"></select></label>
 <div class="bring" id="bring" aria-live="polite"></div></div></div>
 <div class="tv"><svg class="ant" viewBox="0 0 220 70" aria-hidden="true"><path d="M110 70 40 8M110 70 186 14" stroke="#1c1500" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="8" r="8" fill="#d9222f"/><circle cx="186" cy="14" r="8" fill="#d9222f"/></svg>
-<div class="scr" id="scr"><header><span id="scd"></span><span class="pg" id="pg"><button class="btn" id="pp">Back</button><span id="pn" aria-live="polite"></span><button class="btn" id="px">More</button></span><span id="scn"></span></header><div class="mini" id="mini"></div></div>
+<div class="scr" id="scr"><header><span class="tt" role="group" aria-label="What the TV shows"><button class="btn" id="t0">Shadows</button><button class="btn" id="t1">Tips</button></span><span id="scd"></span><span class="pg" id="pg"><button class="btn" id="pp">Back</button><span id="pn" aria-live="polite"></span><button class="btn" id="px">More</button></span><span id="scn"></span></header><div class="mini" id="mini"></div><div class="tips" id="tips" tabindex="0" aria-label="Tips for this floor" hidden></div></div>
 <div class="knobs"><button class="btn" id="fdn">Floor down</button><span class="big" id="fno"></span><button class="btn" id="fup">Floor up</button></div></div>
 </div></div>
 <style>
@@ -75,7 +78,7 @@ button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transit
 .boss p{grid-column:1/-1;margin:6px 0 0;font-weight:500}
 .veil{border-style:dashed;background:#ffe98a}
 </style>
-<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#enemies">Enemies</a><a href="#bosses">Bosses</a><a href="#choices">Story and class answers</a><a href="#links">Social links</a><a href="#calendar">Calendar</a><a href="#clubs">Clubs</a><a href="#quiz">Weakness quiz</a></div></nav>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#enemies">Enemies</a><a href="#bosses">Bosses</a><a href="#choices">Story and class answers</a><a href="#links">Social links</a><a href="#calendar">Calendar</a><a href="#clubs">Clubs</a><a href="#jobs">Jobs</a><a href="#quiz">Weakness quiz</a></div></nav>
 <main><div class="wrap">
 <section class="view" id="v-enemies"><h2>Every Shadow you can meet so far</h2>
 <div class="bar"><input type="search" id="q" placeholder="Search a name, e.g. Hand" aria-label="Search enemies"><select id="dun" aria-label="Dungeon"></select><select id="sort" aria-label="Sort"><option value="l">Sort by level</option><option value="n">Sort by name</option><option value="x">Sort by EXP</option></select></div>
@@ -117,13 +120,21 @@ button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transit
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:430px;margin:12px 0}.week span{text-align:center;border-radius:7px;padding:5px 0;background:#efe3b0;color:var(--dim);font-size:14px}.week .on{background:var(--ink);color:var(--y);font-weight:800}
 .club{display:grid;gap:10px;align-content:start}.club dl{grid-template-columns:84px 1fr}.club.sel{background:#fff;outline:5px solid var(--ink)}.club p{margin:0}
 </style>
-<section class="view" id="v-calendar" hidden><h2>Calendar</h2><p>Pick a day to see the weather and who is free. It assumes you clear each dungeon early. Until you do, your party members are mostly busy.</p><div class="months" id="cm"></div>
-<div class="calw"><div class="panel"><div class="cal" id="cal"></div><p style="margin:12px 0 0;font-size:14px">Blue days are rainy. Tan days are taken up by the story or exams. Dots mark key dates.</p></div><div class="panel" id="day" aria-live="polite"></div></div>
+<section class="view" id="v-calendar" hidden><h2>Calendar</h2><p>Pick a day to see the weather and who is free. It assumes you clear each dungeon early. Until you do, your party members are mostly busy.</p><div class="months" id="cm"></div><div class="bar" id="hl" role="group" aria-label="Show the days a job is open"></div>
+<div class="calw"><div class="panel"><div class="cal" id="cal"></div><p style="margin:12px 0 0;font-size:14px">Blue days are rainy. Tan days are taken up by the story or exams. Dots mark key dates, and a pink dot is a shift you worked. A pink outline shows when the job you picked above is open.</p></div><div class="panel" id="day" aria-live="polite"></div></div>
 <div class="panel"><h3>Dates to remember</h3><div class="bar" id="kf" style="margin:12px 0"></div><div id="kd"></div></div></section>
 <section class="view" id="v-clubs" hidden><h2>Clubs</h2><p>You can join one sports club and one culture club, and you can’t switch. Neither choice is wrong. Tap the ones you joined and the calendar and social links will match.</p>
 <h3>Sports club, from April 19</h3><p>Ask about clubs in the Faculty Office, then go to the gym exit on Classroom Building 1F. You befriend both boys either way. Rank 4 also opens the way to another social link.</p><div class="two" id="sport"></div>
 <h3>Culture club, from April 25</h3><p>Go to Practice Building 1F and enter the drama or music room. You only get to know the girl in the club you join.</p><div class="two" id="cult"></div>
 <div class="panel"><h3>Fitting both into your week</h3><p style="margin-top:8px">Both clubs meet on Tuesday and Thursday, so they compete for the same afternoons. Use dry Tuesdays, Thursdays and Saturdays for sports. Save Mondays and rainy days for the culture club, because it still meets in the rain.</p><p style="margin:0">Neither club meets in the week before exams.</p></div></section>
+<style>
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}.job{display:flex;flex-direction:column;gap:8px}.job dl{grid-template-columns:76px 1fr;gap:4px 12px}.job p{margin:0}.job .bar{margin-top:auto}.job .bar .btn{flex:1}.job .week{margin:4px 0;max-width:none}
+.log{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}.log div{display:flex;align-items:center;gap:10px;border:2px solid #e6d58a;border-radius:10px;padding:4px 4px 4px 12px}.log span{flex:1;line-height:1.3}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sum span{background:var(--y);border-radius:9px;padding:6px 12px}
+.shift{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:2px solid #e6d58a}.shift small{font-size:14px;color:var(--dim);display:block}.cal .av{box-shadow:inset 0 0 0 4px var(--alm)}
+</style>
+<section class="view" id="v-jobs" hidden><h2>Part-time jobs</h2><p>Sign up at the notice board in Shopping District North, then tap “I took this job”. Log each shift from the calendar, or with the button on the card, which uses the day you last picked there.</p><div class="jobs" id="jobs"></div>
+<div class="panel"><h3>Your shifts</h3><div class="sum" id="sum"></div><div class="log" id="log"></div></div></section>
 <style>
 .quiz{background:#1a2440;background-image:radial-gradient(circle at 50% 30%,#35508c,#121a33);color:#fff;border:5px solid var(--ink);border-radius:26px;padding:22px;display:grid;gap:16px;justify-items:center;text-align:center}
 .quiz .pic{width:130px;height:130px}.quiz .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;max-width:560px}
@@ -160,6 +171,7 @@ dl{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;margin:0}dt{color:va
 <dt>Choices, links</dt><dd><a href="https://github.com/ronwindy/persona-4-golden-guide">ronwindy’s guide</a>, <a href="https://github.com/Lawlheart/Persona-4-Golden-Guide">Lawlheart’s guide</a></dd>
 <dt>Schedules</dt><dd><a href="https://www.siliconera.com/here-are-the-persona-4-golden-social-link-locations/">Siliconera</a>, with both guides above</dd>
 <dt>Clubs</dt><dd><a href="https://megatenwiki.com/wiki/Artisan_Apprentice">Megami Tensei Wiki</a></dd>
+<dt>Jobs</dt><dd><a href="https://www.rpgsite.net/feature/9822-persona-4-golden-part-time-jobs-every-job-requirements-rewards">RPG Site</a>, <a href="https://megatenwiki.com/wiki/Part-Time_Jobs">Megami Tensei Wiki</a></dd>
 <dt>Class answers</dt><dd><a href="https://www.pushsquare.com/guides/persona-4-golden-exam-answers-all-school-and-test-questions-answered">Push Square</a></dd></dl></div></div></footer>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 <script src="data.js"></script>
@@ -267,7 +279,7 @@ const pic=e=>`<svg class="pic" style="--c:${tone(e)}" viewBox="-7 -7 78 78" aria
 const st=document.createElement('style');st.textContent='.pic{--k:#1c1500}.pic .K{fill:var(--k)}.pic .W{fill:#fff7d1;stroke:var(--k);stroke-width:2.500}.pic .A{fill:#ffd93b;stroke:var(--k);stroke-width:2.500}.pic .S{fill:none;stroke:var(--k);stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}';document.head.append(st);
 const tag=(i,t)=>`<span class="el" style="--c:var(--${EL[i][1]})">${t||EL[i][0]}</span>`;
 const wk=e=>weak(e).map(i=>tag(i)).join('')||(e.m?tag(7,'Almighty'):'<span>No weakness</span>');
-let S={d:1,f:3,all:0,done:{},ck:{},link:'magician',rank:{},m:4,w:-1,dun:'yc',sort:'l',best:0,day:419,kf:'All',sport:'',cult:''};
+let S={d:1,f:3,all:0,done:{},ck:{},link:'magician',rank:{},m:4,w:-1,dun:'yc',sort:'l',best:0,day:419,kf:'All',sport:'',cult:'',tips:0,jobs:{},took:{},hl:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem('p4gGuide')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('p4gGuide',JSON.stringify(S))}catch(e){}};
 const ok=i=>S.all||i<=S.d,cap=()=>S.all?9999:D[S.d][3],dn=i=>ok(i)?D[i][1]:'Dungeon '+i,di=k=>D.findIndex(d=>d[0]==k);
@@ -277,20 +289,49 @@ ENEMIES.forEach((e,i)=>e.id='e'+i);B.forEach((b,i)=>b.id='b'+i);
 let page=0,shown=[];
 // choose the row count that gives the biggest tiles, then share the tiles out so every row is full
 function fit(){
- const el=$('mini'),W=el.clientWidth,H=el.clientHeight,n=shown.length;if(!n){el.innerHTML='<p>Nothing listed for this floor.</p>';return}
+ const el=$('mini'),W=el.clientWidth,H=el.clientHeight,n=shown.length;if(!W)return;if(!n){el.innerHTML='<p>Nothing listed for this floor.</p>';return}
  let R=1,best=0;for(let r=1;r<=Math.min(n,5);r++){const v=Math.min(W/Math.ceil(n/r),H/r*1.05);if(v>best){best=v;R=r}}
  const mw=W/Math.ceil(n/R)-8,rw=mw>(H/R-8)*1.3&&H/R<190;let i=0,out='';for(let r=0;r<R;r++){const c=Math.ceil((n-i)/(R-r)),w=W/c-8,h=H/R-8,lg=!rw&&h>180&&w>125,mx=lg?3:2;
   const p=rw?Math.min(h-20,mw*(mw<170?.3:.4),96):Math.max(36,Math.min(h-(lg?122:w<120?88:72),w*.7,150));
   out+=`<div>${shown.slice(i,i+c).map(e=>`<button data-o="${e.id}" class="${lg?'lg':rw?'rw':''}" style="--p:${Math.round(p)}px${e.tip?';box-shadow:inset 0 0 0 3px #ffd900':''}">${pic(e)}<span class="tx">${esc(e.n)}${lg?`<small>Level ${e.l} · ${e.h.toLocaleString('en')} HP</small>`:''}<span class="pips">${weak(e).length>mx?weak(e).slice(0,mx-1).map(i=>tag(i)).join('')+`<span>+${weak(e).length-mx+1}</span>`:wk(e)}</span></span></button>`).join('')}</div>`;i+=c}
  el.innerHTML=out}
 let fw=0;const fitRO=new ResizeObserver(()=>{const w=$('mini').clientWidth;if(w!=fw){fw=w;fit()}});fitRO.observe($('mini'));
+// floors whose map never changes, and hand-written notes: [title, text]
+const FIX={yc:[2,5,8],sb:[3,7,11],ms:[3,7,11],vq:[3,7,10],sl:[4,6,9],hv:[4,7,10],mi:[2,3],mm:[3,6],hf:[4,7,10],yh:[3,6,9]};
+const NOTE={ts:{1:[['Learn to guard','There are no random fights here. When the boss powers up, guard, then go back to attacking.']]},
+yc:{1:[['Save your SP','SP items are hard to find in this castle. Beat easy groups with normal attacks and keep your spells for weaknesses.']],2:[['Refill before going up','Chests on floors 1 and 2 hold mostly healing items. Open them all, because stronger Shadows start on the next floor.']],3:[['Keep your Chest Keys','Locked rare chests start on this floor. They can hold armor, accessories and more keys.']],5:[['Open the chests','This floor has a Kelvar Vest and 3 Chest Keys waiting for you.']],6:[['Bring several elements','Three new Shadows start on this floor, and no single element covers them all.']],8:[['Come back later','An optional boss appears here after you clear the castle. Try it around level 18 to 20.']]},
+sb:{1:[['The Fox can restore SP','It is expensive this early, so use it only when it saves you a whole extra day.']]},
+vq:{3:[['Free keys','A chest on this floor always has 3 Chest Keys.']],7:[['Take the Orb of Darkness','You get it on this floor, and you cannot reach floor 10 without it.']],9:[['Check for the Orb','You need the Orb of Darkness from floor 7 to go up.']]},
+sl:{3:[['Two cards to find','You need the Research Card from floor 6 before you can find the Leader Card on floor 4.']],4:[['The Leader Card is here','You can only find it after getting the Research Card from floor 6, so expect to come back.']],6:[['Take the Research Card','Once you have it, go back to floor 4 for the Leader Card.']]},
+hv:{9:[['Refill everything','The boss above is a long fight and can take control of your friends.']]},
+mi:{3:[['Two bosses in a row','There is no break between them, so save SP during the first one.']]},
+mm:{1:[['Do not trust the hand’s HP','Glorious Hands show 999 HP when you analyse them, but they really have 9,999.']],6:[['Finish other plans first','Clearing this dungeon skips days on the calendar.']]},
+hf:{1:[['Special rules','You cannot bring items or gear in. Your SP is halved after every battle, but accessories restore some each turn.'],['No quick exit','Traesto does not work here. Golden Shadows only come from rare chests.']]}};
+const names=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],few=(a,n=3)=>a.length>n?names([...a.slice(0,n),(a.length-n)+' more']):names(a);
+function tips(k,f,here,bs){
+ const o=[...((NOTE[k]||{})[f]||[])],reg=here.filter(e=>!e.g),low=i=>EL[i][0].toLowerCase()+(i==3?'ity':'');
+ bs.slice(0,1).forEach(b=>o.unshift(['Boss on this floor',(weak(b).length?`${b.n} is weak to ${names(weak(b).map(low))}. `:`${b.n} has no weakness, so rely on buffs and physical hits. `)+'Save and heal before the fight.']));
+ const up=B.filter(b=>b.d==k&&b.f==f+1&&/Story|Mini/.test(b.kind));
+ if(up.length)o.push(['Boss on the next floor',(weak(up[0]).length?`It is weak to ${names(weak(up[0]).map(low))}. `:'It has no weakness. ')+'Heal up and restock before you take the stairs.']);
+ const c=[0,1,2,3,4,5,6].map(i=>[i,reg.filter(e=>e.r[i]=='w')]).sort((a,b)=>b[1].length-a[1].length)[0];
+ if(c[1].length)o.push([`Open with ${low(c[0])}`,`It knocks down ${few(c[1].map(e=>e.n))}.`]);
+ const bad=[];for(let i=0;i<7;i++){const a=reg.filter(e=>'rd'.includes(e.r[i]));if(a.length)bad.push([i,a])}bad.sort((a,b)=>b[1].length-a[1].length);
+ const nul=[1,2,3,4].map(i=>[i,reg.filter(e=>e.r[i]=='n')]).filter(x=>x[1].length)[0];
+ if(bad.length)o.push([`Careful with ${low(bad[0][0])}`,`${few(bad[0][1].map(e=>e.n))} will reflect or absorb it.`+(bad[1]?` Also watch ${low(bad[1][0])} against ${few(bad[1][1].map(e=>e.n),2)}.`:'')]);
+ else if(nul)o.push([`Don’t waste ${low(nul[0])}`,`${few(nul[1].map(e=>e.n))} ${nul[1].length>1?'block':'blocks'} it completely.`]);
+ const hand=here.find(e=>e.g);if(hand)o.push(['Watch for a golden hand',`${hand.n} runs away fast. Strike first and use damage items or almighty attacks.`]);
+ const no=reg.filter(e=>!weak(e).length);if(no.length)o.push(['No weakness',`${few(no.map(e=>e.n))} can’t be knocked down with an element. Use strong physical attacks and hope for a critical.`]);
+ const big=reg.slice().sort((a,b)=>b.h-a.h)[0];if(big&&reg.length>2)o.push(['Toughest here',`${big.n} has the most HP, at ${big.h.toLocaleString('en')}. ${weak(big).length?'Hit it with '+low(weak(big)[0])+'.':'Clear the others first.'}`]);
+ if(FIX[k])o.push(FIX[k].includes(f)?['Fixed map','This floor has the same layout every time.']:['Changing map','The layout shuffles each time you enter, so open chests before you leave.']);
+ return o.slice(0,5)}
 function tv(){
  const [k,n,max]=D[S.d];S.f=Math.min(Math.max(1,S.f),max);
  const here=ENEMIES.filter(e=>e.a[k]&&e.a[k][0].includes(S.f)),bs=B.filter(b=>b.d==k&&b.f==S.f&&b.kind!='Optional'&&!(k=='mm'&&0));
- $('scd').textContent=n;$('scn').textContent=here.length+bs.length+(here.length+bs.length==1?' Shadow':' Shadows');$('fno').textContent='Floor '+S.f;
+ $('scd').textContent=n;$('t0').setAttribute('aria-pressed',!S.tips);$('t1').setAttribute('aria-pressed',!!S.tips);$('mini').hidden=!!S.tips;$('tips').hidden=!S.tips;$('tips').innerHTML=tips(k,S.f,here,bs).map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');$('tips').scrollTop=0;$('scn').hidden=!!S.tips;
+ $('scn').textContent=here.length+bs.length+(here.length+bs.length==1?' Shadow':' Shadows');$('fno').textContent='Floor '+S.f;
  $('fdn').disabled=S.f<=1;$('fup').disabled=S.f>=max;
  const all=[...bs,...here],np=Math.max(1,Math.ceil(all.length/12));page=Math.min(page,np-1);
- $('pg').classList.toggle('one',np<2);$('pn').textContent=`${page+1} of ${np}`;$('pp').disabled=!page;$('px').disabled=page>=np-1;
+ $('pg').classList.toggle('one',np<2||!!S.tips);$('pn').textContent=`${page+1} of ${np}`;$('pp').disabled=!page;$('px').disabled=page>=np-1;
  const per=Math.ceil(all.length/np);shown=all.slice(page*per,page*per+per);fit();
  const c=[0,1,2,3,4,5,6].map(i=>[i,here.concat(bs).filter(e=>e.r[i]=='w').length]).sort((a,b)=>b[1]-a[1]),mx=c[0][1]||1;
  $('bring').innerHTML='<b>Best to bring on this floor</b>'+c.map(([i,v])=>`<div class="${v?'':'zero'}" style="--c:var(--${EL[i][1]})"><span>${EL[i][0]}</span><i style="width:${v?v/mx*100:100}%"></i><span>${v?v+' weak':'none'}</span></div>`).join('')+(S.d==1?'<small>Izanagi has electricity, Yosuke has wind, Chie has ice. For fire, use a Persona with Agi or Firecrackers.</small>':'');
@@ -398,12 +439,13 @@ const who=i=>{const a=CALIDS[i],id=a=='strength'?(S.sport||'kou'):a=='sun'?(S.cu
 function cal(){
  const ms=[4,5,6,7,8,9,10,11,12,13,14,15],m=Math.floor(S.day/100);
  $('cm').innerHTML=ms.map(x=>`<button class="btn" data-cm="${x}" aria-pressed="${x==m}">${MN[(x-1)%12+1]}</button>`).join('');
+ $('hl').innerHTML='<span>Show when open</span>'+JOBS.map(j=>`<button class="btn" data-hl="${j.id}" aria-pressed="${S.hl==j.id}">${j.n}</button>`).join('');
  const y=m>12?2012:2011,mm=(m-1)%12,first=new Date(y,mm,1).getDay(),n=new Date(y,mm+1,0).getDate();
  $('cal').innerHTML=DAY.map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat(first)+Array.from({length:n},(_,i)=>{const d=m*100+i+1,c=CAL[d],ks=[...new Set(KEY.filter(k=>seen(k)&&kon(k,d)).map(k=>k[2]))];
-  return`<button data-day="${d}" class="${!c||c[2]?'off':c[1]?'rn':''}" aria-pressed="${d==S.day}" aria-label="${date(d)}${c&&c[1]?', rain':''}">${i+1}<i>${ks.map(k=>`<b style="--c:${KC[k]}"></b>`).join('')}</i></button>`}).join('');
+  return`<button data-day="${d}" class="${!c||c[2]?'off':c[1]?'rn':''} ${S.hl&&open(job(S.hl),d)?'av':''}" aria-pressed="${d==S.day}" aria-label="${date(d)}${c&&c[1]?', rain':''}">${i+1}<i>${ks.map(k=>`<b style="--c:${KC[k]}"></b>`).join('')}${S.jobs[d]?'<b style="--c:var(--alm)"></b>':''}</i></button>`}).join('');
  const d=S.day,c=CAL[d],ks=KEY.filter(k=>seen(k)&&kon(k,d)),ev=(t,w)=>t?`<p>${t=='-'?'No free time':d<=cap()||/Midterms|Finals|Exams/.test(t)?(t=='Storyline'?'Story event':esc(t)):'Something is planned'}${w}.</p>`:'';
  const ppl=(a,t)=>{const v=a.map(who),h=v.filter(x=>!x).length,s=v.filter(Boolean);return`<b>${t}</b><div class="names">${s.map(([id,n])=>`<button data-go="${id}">${n}</button>`).join('')}${h?`<span>${h} not met yet</span>`:''}${v.length?'':'<span>Nobody listed</span>'}</div>`};
- $('day').innerHTML=`<h3>${date(d)}${c?', '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][c[0]]:''}</h3>`+ks.map(k=>`<p style="margin:10px 0 0"><span class="kind" style="--c:${KC[k[2]]}">${k[2]}</span>${k[3]}</p>`).join('')+(c?`<p style="margin:10px 0">${c[1]?'Rainy, so anyone who does not go out in the rain is left off':'No rain'}</p>`+(c[2]?ev(c[2],' during the day'):ppl(c[1]?c[4].filter(i=>{const n={strength:'kou',sun:'yumi',hangedman:'hanged'}[CALIDS[i]]||CALIDS[i];return W[n][1]!='No'}):c[4],'Free after school or in the daytime'))+(c[3]?ev(c[3],' in the evening'):ppl(c[5],'Free in the evening, or phoning to go out'))+'<p style="margin:0;font-size:14px">The Fox and Margaret are free almost any day, so they are not listed.</p>':'<p style="margin-top:10px">The story skips this day or has not started yet.</p>');
+ $('day').innerHTML=`<h3>${date(d)}${c?', '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][c[0]]:''}</h3>`+ks.map(k=>`<p style="margin:10px 0 0"><span class="kind" style="--c:${KC[k[2]]}">${k[2]}</span>${k[3]}</p>`).join('')+(c?`<p style="margin:10px 0">${c[1]?'Rainy, so anyone who does not go out in the rain is left off':'No rain'}</p>`+(c[2]?ev(c[2],' during the day'):ppl(c[1]?c[4].filter(i=>{const n={strength:'kou',sun:'yumi',hangedman:'hanged'}[CALIDS[i]]||CALIDS[i];return W[n][1]!='No'}):c[4],'Free after school or in the daytime'))+(c[3]?ev(c[3],' in the evening'):ppl(c[5],'Free in the evening, or phoning to go out'))+'<p style="margin:0;font-size:14px">The Fox and Margaret are free almost any day, so they are not listed.</p>'+dayJobs(d):'<p style="margin-top:10px">The story skips this day or has not started yet.</p>');
  const kk=['All','Opens','Deadline','Exams','Event'],L=KEY.filter(k=>seen(k)),h=KEY.length-L.length;
  $('kf').innerHTML=kk.map(k=>`<button class="btn" data-kf="${k}" aria-pressed="${(S.kf||'All')==k}">${{All:'All',Opens:'Link starts',Deadline:'Deadlines',Exams:'Exams',Event:'Events'}[k]}</button>`).join('');
  $('kd').innerHTML=L.filter(k=>(S.kf||'All')=='All'||k[2]==S.kf).map(k=>`<div class="kd"><b>${date(k[0]).replace(/^(...)\w*/,'$1')}${k[1]?' to '+(Math.floor(k[1]/100)==Math.floor(k[0]/100)?k[1]%100:date(k[1]).replace(/^(...)\w*/,'$1')):''}</b><span><span class="kind" style="--c:${KC[k[2]]}">${k[2]}</span>${k[3]}</span></div>`).join('')+(h?`<p style="margin:12px 0 0">${h} later dates are hidden to avoid spoilers.</p>`:'');
@@ -411,13 +453,38 @@ function cal(){
 const CL=[['sport','kou','Basketball','Kou','Tue, Thu, Sat, some Wed','Cancelled','Diligence','Kou’s story comes first.','You want Kou’s story. Two of the three books from Sunday outings depend on your rank, so they are easier to miss.'],['sport','daisuke','Soccer','Daisuke','Tue, Thu, Sat, some Wed','Cancelled','Diligence','Daisuke’s story comes first.','You want every book. The Sunday outings that give them are not tied to your rank.'],
 ['cult','yumi','Drama','Yumi','Mon, Tue, Thu','Still meets','Expression','A family story. It splits into friendship or romance at rank 10.','You like a heavier, more dramatic story.'],['cult','ayane','Music','Ayane','Mon, Tue, Thu','Still meets','Expression','A shy player finds her confidence. It splits into friendship or romance at rank 8.','You like a gentler story. Some answers also raise a stat.']];
 function clubs(){for(const g of['sport','cult'])$(g).innerHTML=CL.filter(c=>c[0]==g).map(c=>`<div class="panel club ${S[g]==c[1]?'sel':''}"><h3>${c[2]}</h3><dl><dt>Friend</dt><dd>${c[3]}</dd><dt>Meets</dt><dd>${c[4]}</dd><dt>In rain</dt><dd>${c[5]}</dd><dt>Raises</dt><dd>${c[6]}, 3 points each practice</dd><dt>Story</dt><dd>${c[7]}</dd><dt>Pick it if</dt><dd>${c[8]}</dd></dl><button class="btn ${S[g]==c[1]?'on':''}" data-club="${g}:${c[1]}" aria-pressed="${S[g]==c[1]}">${S[g]==c[1]?'Joined ✓':'I joined this one'}</button></div>`).join('')}
-const V=['enemies','bosses','choices','links','calendar','clubs','quiz'];
+// jobs: id, name, first day, weekdays, e evening / d daytime, dry days only, stat needed, pay, stat raised, place, link id, extra note
+const JOBS=[['env','Envelope folding',423,'0123456','e',0,'Nothing','1,000 to 5,000 yen, by Diligence','Diligence','Work table in your room','','Sometimes you get a choice. The first option gambles your pay, and the second is always safe.'],
+['tra','Translating',423,'0123456','e',0,'Knowledge level 2','1,000 to 5,000 yen, by Expression','Expression','Work table in your room','','Sometimes you get a choice. The first option gambles your pay, and the second is always safe.'],
+['ori','Origami cranes',423,'0123456','e',0,'Diligence level 2','No money, but gives items','Understanding','Work table in your room','','Volunteer work. Good for stats when you have cash to spare.'],
+['day','Daycare helper',423,'156','d',1,'Nothing','4,000 to 10,000 yen, by Understanding','Understanding','Bus stop, Shopping District South','temperance','Closed when it rains.'],
+['pub','Pub dishwasher',525,'0123456','e',0,'Understanding level 2','2,000 to 4,000 yen','Diligence','Shiroku Pub, Shopping District North','','Also raises a second stat, and rain doubles it. Pays more from Friday to Sunday.'],
+['hos','Hospital janitor',525,'345','e',0,'Diligence level 3','4,000 to 8,000 yen, by your stats','Courage','Bus stop, Shopping District South','devil',''],
+['tut','Tutoring',525,'246','e',0,'Understanding level 5','10,000 yen','Expression','Bus stop, Shopping District South','tower','The best flat pay.']
+].map(([id,n,s,w,t,dry,need,pay,up,at,link,x])=>({id,n,s,w,t,dry,need,pay,up,at,link,x}));
+const open=(j,d)=>{const c=CAL[d];return!!c&&d>=j.s&&j.w.includes(c[0])&&!(j.dry&&c[1])&&!c[j.t=='d'?2:3]};
+const shifts=id=>Object.values(S.jobs).reduce((n,a)=>n+a.includes(id),0),job=id=>JOBS.find(j=>j.id==id);
+function logJob(id,d){const a=S.jobs[d]||[],had=a.includes(id);S.jobs[d]=had?a.filter(x=>x!=id):[...a.filter(x=>job(x).t!=job(id).t),id];if(!S.jobs[d].length)delete S.jobs[d];if(!had)S.took[id]=1;jobs();cal();save()}
+const linkNote=j=>{if(!j.link)return'';const l=LINKS.find(l=>l.id==j.link),n=l.s<=cap()?l.n+'’s social link':'a social link',k=shifts(j.id);return j.id=='tut'?`Working here opens ${n}.`:k>1?`You have worked enough to open ${n}.`:k?`One more shift opens ${n}.`:`Your second shift opens ${n}.`};
+function jobs(){
+ const d=S.day;
+ $('jobs').innerHTML=JOBS.map(j=>{const k=shifts(j.id),on=(S.jobs[d]||[]).includes(j.id),can=open(j,d);return`<div class="panel job"><h3>${j.n}</h3><div class="week" role="img" aria-label="Open on ${[...j.w].map(x=>DAY[x]).join(', ')}">${DAY.map((x,i)=>`<span class="${j.w.includes(i)?'on':''}">${x}</span>`).join('')}</div>
+ <dl><dt>Opens</dt><dd>${date(j.s)}, ${j.t=='d'?'daytime':'evenings'}</dd><dt>Needs</dt><dd>${j.need}</dd><dt>Pays</dt><dd>${j.pay}</dd><dt>Raises</dt><dd>${j.up}, 3 points a shift</dd><dt>Where</dt><dd>${j.at}</dd></dl>${j.x?`<p>${j.x}</p>`:''}${j.link?`<p><b>${linkNote(j)}</b></p>`:''}
+ <div class="bar"><button class="btn ${S.took[j.id]?'on':''}" data-took="${j.id}" aria-pressed="${!!S.took[j.id]}">${S.took[j.id]?'Taken ✓':'I took this job'}</button>${can||on?`<button class="btn" data-log="${j.id}">${on?'Undo':'Log'} ${date(d)}</button>`:`<button class="btn" data-hl="${j.id}" data-jump="1">See open days</button>`}</div><p>${k?k+(k==1?' shift':' shifts')+' worked, +'+k*3+' '+j.up:'No shifts logged yet'}</p></div>`}).join('');
+ const L=Object.entries(S.jobs).flatMap(([x,a])=>a.map(id=>[+x,job(id)])).sort((a,b)=>b[0]-a[0]),st={};L.forEach(([,j])=>st[j.up]=(st[j.up]||0)+3);
+ $('sum').innerHTML=L.length?`<span>${L.length}${L.length==1?' shift':' shifts'} in total</span>`+Object.entries(st).map(([a,b])=>`<span>${a} +${b}</span>`).join(''):'<span>Nothing logged yet. Pick a day in the calendar and tap “I worked this”.</span>';
+ $('log').innerHTML=L.map(([x,j])=>`<div><span><b>${date(x)}</b><br>${j.n}</span><button class="btn" data-log="${j.id}" data-on="${x}" aria-label="Remove ${j.n} on ${date(x)}">Remove</button></div>`).join('')}
+const dayJobs=d=>{const a=JOBS.filter(j=>open(j,d)||(S.jobs[d]||[]).includes(j.id)).sort((a,b)=>(S.took[b.id]||0)-(S.took[a.id]||0));if(d<423)return'';
+ const sec=['courage','understanding','expression','knowledge'],w=(CAL[d]||[0])[0];
+ return`<b style="display:block;margin-top:4px">Jobs open this day</b>`+(a.length?a.map(j=>{const on=(S.jobs[d]||[]).includes(j.id);return`<div class="shift"><span>${j.n}<small>${j.t=='d'?'Daytime':'Evening'} · ${j.up}${j.id=='pub'?w>0&&w<5?' and '+sec[w-1]:' and a stat you choose':''}${S.took[j.id]?'':' · not taken yet'}</small></span><button class="btn ${on?'on':''}" data-log="${j.id}" aria-pressed="${on}">${on?'Worked ✓':'I worked this'}</button></div>`}).join(''):'<p style="margin:4px 0 0">None. The day and evening are both taken up.</p>')};
+const V=['enemies','bosses','choices','links','calendar','clubs','jobs','quiz'];
 function route(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'enemies';V.forEach(v=>$('v-'+v).hidden=v!=h);
  document.querySelectorAll('.tabs a').forEach(a=>a.hash=='#'+h?(a.setAttribute('aria-current','page'),a.parentNode.scrollLeft=a.offsetLeft-60):a.removeAttribute('aria-current'));
  if(h=='quiz'){if(!Z)qstart()}else{clearInterval(tm);Z=null}}
-function all(){fill();tv();list();bosses();choices();links_();cal();clubs();save()}
+function all(){fill();tv();list();bosses();choices();links_();cal();clubs();jobs();save()}
 $('dsel').onchange=e=>{S.d=+e.target.value;S.f=1;page=0;S.dun=D[S.d][0];all();flick();if(!$('v-quiz').hidden)qstart()};
 $('pp').onclick=()=>{page--;tv();flick()};$('px').onclick=()=>{page++;tv();flick()};
+$('t0').onclick=()=>{S.tips=0;tv();fit();flick();save()};$('t1').onclick=()=>{S.tips=1;tv();flick();save()};
 $('fdn').onclick=()=>{page=0;S.f--;tv();bosses();save();flick()};$('fup').onclick=()=>{page=0;S.f++;tv();bosses();save();flick()};
 $('q').oninput=list;$('dun').onchange=e=>{S.dun=e.target.value;list();save()};$('sort').onchange=e=>{S.sort=e.target.value;list();save()};
 $('spoil').onclick=()=>{S.all=S.all?0:1;all()};
@@ -426,7 +493,9 @@ document.addEventListener('click',v=>{const g=a=>v.target.closest('['+a+']');let
  if(b=g('data-o'))open_(b.dataset.o);else if(b=g('data-p')){peek[b.dataset.p]=1;bosses()}
  else if(b=g('data-w')){S.w=+b.dataset.w;list();save()}else if(b=g('data-m')){S.m=+b.dataset.m;choices();save()}
  else if(b=g('data-l')){S.link=b.dataset.l;links_();save()}else if(b=g('data-r')){S.rank[S.link]=+b.dataset.r;links_();save()}
- else if(b=g('data-cm')){S.day=+b.dataset.cm*100+(+b.dataset.cm==4?18:1);cal();save()}else if(b=g('data-day')){S.day=+b.dataset.day;cal();save()}
+ else if(b=g('data-cm')){S.day=+b.dataset.cm*100+(+b.dataset.cm==4?18:1);cal();save()}else if(b=g('data-day')){S.day=+b.dataset.day;cal();jobs();save()}
+ else if(b=g('data-took')){const i=b.dataset.took;S.took[i]=S.took[i]?0:1;jobs();cal();save()}else if(b=g('data-log'))logJob(b.dataset.log,+(b.dataset.on||S.day))
+ else if(b=g('data-hl')){const i=b.dataset.hl,j=b.dataset.jump;S.hl=!j&&S.hl==i?'':i;if(j&&S.day<job(i).s)S.day=job(i).s;cal();jobs();save();if(j)location.hash='calendar'}
  else if(b=g('data-kf')){S.kf=b.dataset.kf;cal();save()}else if(b=g('data-go')){S.link=b.dataset.go;links_();save();location.hash='links'}
  else if(b=g('data-club')){const[k,i]=b.dataset.club.split(':');S[k]=S[k]==i?'':i;clubs();links_();cal();save()}
  else if(g('data-next')){S.rank[S.link]=(S.rank[S.link]||0)+1;links_();save()}});
