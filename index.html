@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>P4G shadow guide</title>
-<meta name="claude:search" content="An interactive fan guide to Persona 4 Golden on a bright yellow page with a retro television. Turn the channel to your dungeon floor to see which Shadows appear and what they are weak to, practise hits on them, check boss affinities, look up dialogue choices, social link answers and classroom answers, check a calendar of who is free each day and key deadlines, compare school clubs, track part-time job shifts, read tips for each dungeon floor, and play a timed weakness quiz. Later dungeons stay hidden until you reach them. Also a bestiary, walkthrough companion or cheat sheet.">
+<meta name="claude:search" content="An interactive fan guide to Persona 4 Golden on a bright yellow page with a retro television. Turn the channel to your dungeon floor to see which Shadows appear and what they are weak to, practise hits on them, check boss affinities, look up dialogue choices, social link answers and classroom answers, check a calendar of who is free each day and key deadlines, compare school clubs, track part-time job shifts, look up boxed lunch recipes, read tips for each dungeon floor, and play a timed weakness quiz. Later dungeons stay hidden until you reach them. Also a bestiary, walkthrough companion or cheat sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Barlow:wght@500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--y:#ffd900;--y2:#ffc400;--ink:#1c1500;--card:#fffbe6;--red:#d9222f;--dim:#5a4a10;
@@ -78,7 +78,7 @@ button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transit
 .boss p{grid-column:1/-1;margin:6px 0 0;font-weight:500}
 .veil{border-style:dashed;background:#ffe98a}
 </style>
-<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#enemies">Enemies</a><a href="#bosses">Bosses</a><a href="#choices">Story and class answers</a><a href="#links">Social links</a><a href="#calendar">Calendar</a><a href="#clubs">Clubs</a><a href="#jobs">Jobs</a><a href="#quiz">Weakness quiz</a></div></nav>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#enemies">Enemies</a><a href="#bosses">Bosses</a><a href="#choices">Story and class answers</a><a href="#links">Social links</a><a href="#calendar">Calendar</a><a href="#clubs">Clubs</a><a href="#jobs">Jobs</a><a href="#lunch">Lunches</a><a href="#quiz">Weakness quiz</a></div></nav>
 <main><div class="wrap">
 <section class="view" id="v-enemies"><h2>Every Shadow you can meet so far</h2>
 <div class="bar"><input type="search" id="q" placeholder="Search a name, e.g. Hand" aria-label="Search enemies"><select id="dun" aria-label="Dungeon"></select><select id="sort" aria-label="Sort"><option value="l">Sort by level</option><option value="n">Sort by name</option><option value="x">Sort by EXP</option></select></div>
@@ -108,21 +108,40 @@ button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transit
 </style>
 <section class="view" id="v-links" hidden><h2>Social link answers</h2><p>Carry a Persona of the same arcana when you hang out. It adds bonus points, and the scores here assume you have one.</p><div class="who" id="who"></div><div class="panel" id="link"></div></section>
 <style>
-.months{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.months .btn{flex:none}
-.calw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:820px){.calw{grid-template-columns:minmax(0,1fr)}}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal>span{text-align:center;font-size:14px}
+.cbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}.cbar h3{flex:1;font-size:24px;text-align:center}.cbar .btn{padding-inline:12px}
+.ctop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ctop label{display:grid;gap:3px;font-size:15px}.ctop select{width:100%}@media(max-width:560px){.ctop{gap:8px}.ctop select{padding-inline:8px}}
+.calw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}.calw>div:first-child{display:flex;flex-direction:column}@media(max-width:820px){.calw{grid-template-columns:minmax(0,1fr)}}
+.cal{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:1fr;gap:4px}.cal>span{text-align:center;font-size:14px}
 .cal button{min-height:58px;border:2px solid var(--ink);border-radius:9px;background:#fff;padding:4px;font-weight:800;text-align:left;line-height:1.15;display:flex;flex-direction:column;justify-content:space-between}
 .cal button.rn{background:#cfe6f5}.cal button.off{background:#e9d99a}.cal button:hover{background:var(--y)}.cal button[aria-pressed=true]{background:var(--ink);color:var(--y)}
-.cal i{display:flex;gap:3px}.cal i b{width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid #fff}
-.kd{display:grid;grid-template-columns:104px 1fr;gap:4px 12px;padding:10px 0;border-top:2px solid #e6d58a}.kd:first-of-type{border:0}.kd>b{font-weight:800}
+.cal i{display:flex;flex-wrap:wrap;gap:3px;font-style:normal}.cal i b{background:var(--c);color:#fff;border-radius:5px;padding:1px 5px;font-size:13px;font-weight:700;line-height:1.25}
+.cal button[aria-pressed=true] i b{outline:1px solid var(--y)}
+@media(max-width:1100px){.cal i b{width:10px;height:10px;padding:0;border-radius:50%;font-size:0;outline:1px solid #fff}}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px}.key span{display:flex;align-items:center;gap:6px}.key i{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--ink);background:var(--c)}.key .r{border-radius:50%;border:0;width:12px;height:12px}.key .o{background:#fff;border:4px solid var(--alm)}
+.slot{border:2px solid #e6d58a;border-radius:13px;padding:12px 14px;margin-top:12px;background:#fffdf3}.slot h4{margin:0 0 8px;font-size:18px;font-weight:800;display:flex;justify-content:space-between;gap:8px}.slot h4 small{font-size:14px;color:var(--dim);font-weight:600;align-self:center}
+.slot>b{display:block;font-size:14px;color:var(--dim);margin-top:4px}.slot .names{margin:4px 0 8px}.slot .names button,.slot .names span{min-height:36px;padding:4px 10px}.slot p{margin:0}.slot .shift:first-of-type{border:0}.note{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin-top:8px;align-items:start}.note .kind{margin:0}
+/* fixed heights: nothing in this tab resizes when the month or day changes */
+.calw>div{height:785px}#day{display:flex;flex-direction:column;overflow:hidden}.calw{--ds:196px;--nt:44px}
+.cal{min-height:0;grid-auto-rows:minmax(0,1fr)}.cal button{min-height:0;overflow:hidden}.cal .ot{background:#f6ecc2;border-color:#bfae6a;color:#7a6a2e}.cal .ot.rn{background:#e3ecee}.cal button:disabled{background:none;border-style:dashed;cursor:default}
+#day .cbar{margin-bottom:4px}#day .sub{margin:0;text-align:center}.nts{height:var(--nt);overflow-y:auto;margin-top:8px;line-height:1.35;font-size:15px;flex:none;display:grid;align-content:safe center}.nts p{max-width:none}.nts .note{margin:0 0 4px}.slot.d .names{flex:1;margin-bottom:4px}.slot.d .names>*{flex:1 1 auto;display:grid;place-items:center}
+.slot{overflow-y:auto;display:flex;flex-direction:column;flex:1 1 0;min-height:0;margin-top:10px;padding:10px 14px}.slot.d{flex:0 0 var(--ds)}.slot h4{margin-bottom:4px}.slot .names{margin:4px 0 6px;gap:5px}.slot .names button,.slot .names span{min-height:34px;padding:3px 9px;font-size:15px}
+.jg{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));grid-auto-rows:minmax(44px,1fr);gap:6px;margin-top:4px;max-height:220px}.slot.d .jg{flex:none}.jg .btn{padding:3px 8px;font-size:15px;line-height:1.2;min-height:0}.jg .btn small{display:block;font-size:13px;font-weight:600}.jg .nt{border-style:dashed}
+.lu2{display:grid;gap:4px;margin:4px 0 6px}.lu2 .opt span{font-size:15px}.lu2 small{font-size:14px;font-weight:500}
+#kd{height:var(--kh,272px);overflow-y:auto;margin-top:12px}.k8{display:grid;grid-template:repeat(4,minmax(min-content,1fr))/repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:0 28px;height:100%}.k8 .kd{align-content:center;border-top:2px solid #e6d58a;padding:4px 0;line-height:1.35}.k8 .kd:nth-child(4n+1){border:0}
+@media(max-width:1100px){.calw>div{height:900px}.calw{--ds:262px;--nt:62px}#kd{--kh:350px}}
+@media(max-width:820px){.calw>div:first-child{height:640px}#day{height:762px}.calw{--ds:198px;--nt:44px}#kd{--kh:420px}.k8{grid-template:repeat(8,minmax(min-content,1fr))/minmax(0,1fr)}.k8 .kd:nth-child(5){border-top:2px solid #e6d58a}}
+@media(max-width:560px){.calw>div:first-child{height:580px}#day{height:940px}.calw{--ds:262px;--nt:64px}#kd{--kh:680px}#kt{flex:1 0 100%}#yr{width:100%}#kf{gap:6px}#kf .btn{padding-inline:10px}}
+.mg{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 20px;border-top:3px solid var(--ink);padding:10px 0}.mg>h4{margin:10px 0;font-size:19px;font-weight:800}@media(max-width:620px){.mg{grid-template-columns:minmax(0,1fr)}.mg>h4{margin:4px 0 0}}
+.kd{display:grid;grid-template-columns:64px 92px minmax(0,1fr);gap:4px 10px;align-items:start;padding:10px 0;border-top:2px solid #e6d58a}.kd:first-of-type{border:0}.kd>b{font-weight:800}.kd .kind{margin:0;text-align:center}@media(max-width:480px){.kd{grid-template-columns:56px minmax(0,1fr)}.kd .kind{justify-self:start}.kd span:last-child{grid-column:2}}
 .kind{display:inline-block;border-radius:6px;padding:1px 8px;font-size:14px;color:#fff;background:var(--c);margin-right:6px}
 .names{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.names button,.names span{border:2px solid var(--ink);border-radius:9px;background:var(--y);padding:7px 11px;min-height:40px}.names span{background:none;border-style:dashed}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:430px;margin:12px 0}.week span{text-align:center;border-radius:7px;padding:5px 0;background:#efe3b0;color:var(--dim);font-size:14px}.week .on{background:var(--ink);color:var(--y);font-weight:800}
 .club{display:grid;gap:10px;align-content:start}.club dl{grid-template-columns:84px 1fr}.club.sel{background:#fff;outline:5px solid var(--ink)}.club p{margin:0}
 </style>
-<section class="view" id="v-calendar" hidden><h2>Calendar</h2><p>Pick a day to see the weather and who is free. It assumes you clear each dungeon early. Until you do, your party members are mostly busy.</p><div class="months" id="cm"></div><div class="bar" id="hl" role="group" aria-label="Show the days a job is open"></div>
-<div class="calw"><div class="panel"><div class="cal" id="cal"></div><p style="margin:12px 0 0;font-size:14px">Blue days are rainy. Tan days are taken up by the story or exams. Dots mark key dates, and a pink dot is a shift you worked. A pink outline shows when the job you picked above is open.</p></div><div class="panel" id="day" aria-live="polite"></div></div>
-<div class="panel"><h3>Dates to remember</h3><div class="bar" id="kf" style="margin:12px 0"></div><div id="kd"></div></div></section>
+<section class="view" id="v-calendar" hidden><h2>Calendar</h2><p>Pick a day to plan it. This assumes you clear each dungeon early. Until you do, your party members are mostly busy.</p>
+<div class="ctop"><label for="cm">Month<select id="cm"></select></label><label for="hl">Outline the days when<select id="hl"></select></label></div>
+<div class="calw"><div class="panel"><div class="cbar"><button class="btn" id="mp" aria-label="Previous month">◀</button><h3 id="ct"></h3><button class="btn" id="mn" aria-label="Next month">▶</button></div><div class="cal" id="cal"></div><div class="key" id="key"></div></div><div class="panel" id="day" aria-live="polite"></div></div>
+<div class="panel"><div class="cbar" style="flex-wrap:wrap"><h3 style="text-align:left;font-size:21px" id="kt"></h3><button class="btn" id="yr"></button></div><div class="bar" id="kf"></div><div id="kd" style="margin-top:14px"></div></div></section>
 <section class="view" id="v-clubs" hidden><h2>Clubs</h2><p>You can join one sports club and one culture club, and you can’t switch. Neither choice is wrong. Tap the ones you joined and the calendar and social links will match.</p>
 <h3>Sports club, from April 19</h3><p>Ask about clubs in the Faculty Office, then go to the gym exit on Classroom Building 1F. You befriend both boys either way. Rank 4 also opens the way to another social link.</p><div class="two" id="sport"></div>
 <h3>Culture club, from April 25</h3><p>Go to Practice Building 1F and enter the drama or music room. You only get to know the girl in the club you join.</p><div class="two" id="cult"></div>
@@ -135,6 +154,23 @@ button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transit
 </style>
 <section class="view" id="v-jobs" hidden><h2>Part-time jobs</h2><p>Sign up at the notice board in Shopping District North, then tap “I took this job”. Log each shift from the calendar, or with the button on the card, which uses the day you last picked there.</p><div class="jobs" id="jobs"></div>
 <div class="panel"><h3>Your shifts</h3><div class="sum" id="sum"></div><div class="log" id="log"></div></div></section>
+<style>
+.lun{display:grid;gap:22px}.lun h3{margin-bottom:10px}.lun .panel{padding:4px 16px}
+.lr{display:grid;grid-template-columns:62px minmax(0,1.05fr) minmax(0,1.45fr) minmax(0,1.3fr) minmax(0,1.35fr) 104px;gap:6px 16px;align-items:center;padding:11px 0;border-top:2px solid #e6d58a;line-height:1.3}.lr:first-child{border:0}
+.lr.hd{font-size:14px;color:var(--dim);padding:8px 0}.lr>b{font-size:17px;font-weight:800}.lr>b small{display:block;font-size:13px;font-weight:600;color:var(--dim)}.lr .dt{font-weight:800}
+.lr em{font-style:normal}.lr .pf{background:#dcefdc;color:#0b5a30;border-radius:8px;padding:6px 10px;font-weight:800}.lr .ok{color:#7a4a00}.lr em::before{content:attr(data-l);display:none;font-size:13px;font-weight:600}
+.lr .names{margin:0;gap:4px}.lr .names button,.lr .names span{padding:3px 8px;min-height:32px;font-size:14px;border-width:1.5px}.lr .btn{padding:4px 8px;width:100%}.lr.nx{background:#fff3b0;margin-inline:-16px;padding-inline:16px}.lr.nx+.lr{border-color:transparent}
+@media(max-width:900px){.lr{grid-template-columns:56px minmax(0,1fr) 98px;align-items:start}.lr .btn{grid-area:1/3}.lr.hd{display:none}.lr em,.lr .names{grid-column:2/-1}.lr em::before{display:block}.lr .dt{padding-top:2px}}
+@media(min-width:561px) and (max-width:900px){.lr{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 98px}.lr>b{grid-column:2/4}.lr .btn{grid-area:1/4}.lr .pf{grid-column:2}.lr .ok{grid-column:3;padding:6px 0}}
+.dish{display:flex;flex-direction:column;gap:9px}.dish h3 small{display:block;font:600 15px/1.4 Barlow,sans-serif;color:var(--dim)}
+.opt{display:grid;grid-template-columns:86px 1fr;border-radius:10px;overflow:hidden;border:2px solid var(--c)}.opt b{background:var(--c);color:#fff;padding:7px 9px;font-size:15px}.opt span{padding:7px 10px;background:#fff}.opt.win span{font-weight:800;font-size:17px;line-height:1.3}
+.dish .btn{margin-top:auto}.dish p{margin:0}.dish .names{margin:0}.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}@media(max-width:820px){.next{grid-template-columns:minmax(0,1fr)}}
+.gas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}.gas i{height:26px;border-radius:7px;border:2px solid var(--ink);background:#fff}.gas .on{background:#f2662b}
+.how{margin:10px 0 0;padding-left:22px}.how li{margin-bottom:5px;font-weight:500}
+</style>
+<section class="view" id="v-lunch" hidden><h2>Boxed lunches</h2>
+<div class="panel next"><div class="dish" id="nl"></div><div><h3>How it works</h3><ul class="how"><li>On these dates, check the fridge at home in the evening. Cooking uses up that evening.</li><li>You get three choices. The perfect one gives link points, the okay one only lets you share, and the last one ruins the lunch.</li><li>On the next school day, share it with a student whose social link you’ve started.</li><li>A perfect lunch is worth 2 points, or 3 if they love that dish.</li></ul><p style="margin:14px 0 0"><b id="gt"></b></p><div class="gas" id="gas"></div></div></div>
+<div class="bar"><input type="search" id="lq" placeholder="Search dish, friend or month" aria-label="Search lunches"><select id="lw" aria-label="Loved by"></select><button class="btn" id="lh">Hide ones I made</button></div><p id="lc" aria-live="polite" style="margin:0"></p><div class="lun" id="lun"></div></section>
 <style>
 .quiz{background:#1a2440;background-image:radial-gradient(circle at 50% 30%,#35508c,#121a33);color:#fff;border:5px solid var(--ink);border-radius:26px;padding:22px;display:grid;gap:16px;justify-items:center;text-align:center}
 .quiz .pic{width:130px;height:130px}.quiz .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;max-width:560px}
@@ -172,6 +208,7 @@ dl{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;margin:0}dt{color:va
 <dt>Schedules</dt><dd><a href="https://www.siliconera.com/here-are-the-persona-4-golden-social-link-locations/">Siliconera</a>, with both guides above</dd>
 <dt>Clubs</dt><dd><a href="https://megatenwiki.com/wiki/Artisan_Apprentice">Megami Tensei Wiki</a></dd>
 <dt>Jobs</dt><dd><a href="https://www.rpgsite.net/feature/9822-persona-4-golden-part-time-jobs-every-job-requirements-rewards">RPG Site</a>, <a href="https://megatenwiki.com/wiki/Part-Time_Jobs">Megami Tensei Wiki</a></dd>
+<dt>Lunches</dt><dd><a href="https://megatenwiki.com/wiki/Cooking">Megami Tensei Wiki</a>, <a href="https://www.gamepur.com/guides/persona-4-golden-all-boxed-lunch-recipes">Gamepur</a></dd>
 <dt>Class answers</dt><dd><a href="https://www.pushsquare.com/guides/persona-4-golden-exam-answers-all-school-and-test-questions-answered">Push Square</a></dd></dl></div></div></footer>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 <script src="data.js"></script>
@@ -279,7 +316,7 @@ const pic=e=>`<svg class="pic" style="--c:${tone(e)}" viewBox="-7 -7 78 78" aria
 const st=document.createElement('style');st.textContent='.pic{--k:#1c1500}.pic .K{fill:var(--k)}.pic .W{fill:#fff7d1;stroke:var(--k);stroke-width:2.500}.pic .A{fill:#ffd93b;stroke:var(--k);stroke-width:2.500}.pic .S{fill:none;stroke:var(--k);stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}';document.head.append(st);
 const tag=(i,t)=>`<span class="el" style="--c:var(--${EL[i][1]})">${t||EL[i][0]}</span>`;
 const wk=e=>weak(e).map(i=>tag(i)).join('')||(e.m?tag(7,'Almighty'):'<span>No weakness</span>');
-let S={d:1,f:3,all:0,done:{},ck:{},link:'magician',rank:{},m:4,w:-1,dun:'yc',sort:'l',best:0,day:419,kf:'All',sport:'',cult:'',tips:0,jobs:{},took:{},hl:''};
+let S={d:1,f:3,all:0,done:{},ck:{},link:'magician',rank:{},m:4,w:-1,dun:'yc',sort:'l',best:0,day:419,kf:'All',sport:'',cult:'',tips:0,jobs:{},took:{},hl:'',lunch:{},lw:'',lh:0,yr:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('p4gGuide')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('p4gGuide',JSON.stringify(S))}catch(e){}};
 const ok=i=>S.all||i<=S.d,cap=()=>S.all?9999:D[S.d][3],dn=i=>ok(i)?D[i][1]:'Dungeon '+i,di=k=>D.findIndex(d=>d[0]==k);
@@ -436,19 +473,38 @@ const KEY=[[416,0,'Opens','Yosuke’s link starts by itself.'],[418,0,'Opens','C
 [1031,0,'Deadline','Finish Nanako’s and Dojima’s links.',1],[1101,0,'Deadline','Reach rank 6 with Adachi.',1],[1120,0,'Deadline','Last day to clear Heaven.'],[1128,1202,'Exams','Final exams.',1],[1203,0,'Deadline','Make a separate save before this evening. Your answers decide the ending.',1],[1222,0,'Deadline','Finish Marie’s link by now to be safe.',1],[1224,0,'Deadline','Last day to clear Magatsu Inaba. Clearing it on the 23rd or 24th skips to the 25th.'],[1405,0,'Deadline','Last free day of the school year for most links.',1],[1406,1410,'Exams','Advancement exams.',1],[1413,0,'Event','Hollow Forest, if Marie’s link is maxed.'],[1520,0,'Event','Final day. Pick the option to keep going for the true ending.']];
 const seen=k=>k[4]||k[0]<=cap(),kon=(k,d)=>d>=k[0]&&d<=(k[1]||k[0]);
 const who=i=>{const a=CALIDS[i],id=a=='strength'?(S.sport||'kou'):a=='sun'?(S.cult||'yumi'):a=='hangedman'?'hanged':a,l=LINKS.find(l=>l.id==id);return l&&l.s<=cap()?[id,a=='strength'&&!S.sport?'Kou or Daisuke':a=='sun'&&!S.cult?'Yumi or Ayane':l.n]:null};
+const MS=[4,5,6,7,8,9,10,11,12,13,14,15],mname=x=>MN[(x-1)%12+1],TAG={Opens:'Link',Deadline:'Last day',Exams:'Exam',Event:'Event'};
+const dayLinks=(c,e)=>e?c[5]:c[1]?c[4].filter(i=>{const n={strength:'kou',sun:'yumi',hangedman:'hanged'}[CALIDS[i]]||CALIDS[i];return W[n][1]!='No'}):c[4];
+// what the outline picker matches: a job id, 'lunch', or 'f-' plus a link's calendar number
+const lit=d=>{const h=S.hl,c=CAL[d];if(!h||!c)return 0;if(h=='lunch')return LUNCH.some(x=>x.d==d);if(h.startsWith('f-')){const i=+h.slice(2);return(!c[2]&&dayLinks(c).includes(i))||(!c[3]&&c[5].includes(i))}return open(job(h),d)};
+const goDay=d=>{S.day=d;cal();jobs();lunch();save()},goMonth=m=>goDay(m*100+(m==4?18:1));
 function cal(){
- const ms=[4,5,6,7,8,9,10,11,12,13,14,15],m=Math.floor(S.day/100);
- $('cm').innerHTML=ms.map(x=>`<button class="btn" data-cm="${x}" aria-pressed="${x==m}">${MN[(x-1)%12+1]}</button>`).join('');
- $('hl').innerHTML='<span>Show when open</span>'+JOBS.map(j=>`<button class="btn" data-hl="${j.id}" aria-pressed="${S.hl==j.id}">${j.n}</button>`).join('');
- const y=m>12?2012:2011,mm=(m-1)%12,first=new Date(y,mm,1).getDay(),n=new Date(y,mm+1,0).getDate();
- $('cal').innerHTML=DAY.map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat(first)+Array.from({length:n},(_,i)=>{const d=m*100+i+1,c=CAL[d],ks=[...new Set(KEY.filter(k=>seen(k)&&kon(k,d)).map(k=>k[2]))];
-  return`<button data-day="${d}" class="${!c||c[2]?'off':c[1]?'rn':''} ${S.hl&&open(job(S.hl),d)?'av':''}" aria-pressed="${d==S.day}" aria-label="${date(d)}${c&&c[1]?', rain':''}">${i+1}<i>${ks.map(k=>`<b style="--c:${KC[k]}"></b>`).join('')}${S.jobs[d]?'<b style="--c:var(--alm)"></b>':''}</i></button>`}).join('');
- const d=S.day,c=CAL[d],ks=KEY.filter(k=>seen(k)&&kon(k,d)),ev=(t,w)=>t?`<p>${t=='-'?'No free time':d<=cap()||/Midterms|Finals|Exams/.test(t)?(t=='Storyline'?'Story event':esc(t)):'Something is planned'}${w}.</p>`:'';
- const ppl=(a,t)=>{const v=a.map(who),h=v.filter(x=>!x).length,s=v.filter(Boolean);return`<b>${t}</b><div class="names">${s.map(([id,n])=>`<button data-go="${id}">${n}</button>`).join('')}${h?`<span>${h} not met yet</span>`:''}${v.length?'':'<span>Nobody listed</span>'}</div>`};
- $('day').innerHTML=`<h3>${date(d)}${c?', '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][c[0]]:''}</h3>`+ks.map(k=>`<p style="margin:10px 0 0"><span class="kind" style="--c:${KC[k[2]]}">${k[2]}</span>${k[3]}</p>`).join('')+(c?`<p style="margin:10px 0">${c[1]?'Rainy, so anyone who does not go out in the rain is left off':'No rain'}</p>`+(c[2]?ev(c[2],' during the day'):ppl(c[1]?c[4].filter(i=>{const n={strength:'kou',sun:'yumi',hangedman:'hanged'}[CALIDS[i]]||CALIDS[i];return W[n][1]!='No'}):c[4],'Free after school or in the daytime'))+(c[3]?ev(c[3],' in the evening'):ppl(c[5],'Free in the evening, or phoning to go out'))+'<p style="margin:0;font-size:14px">The Fox and Margaret are free almost any day, so they are not listed.</p>'+dayJobs(d):'<p style="margin-top:10px">The story skips this day or has not started yet.</p>');
- const kk=['All','Opens','Deadline','Exams','Event'],L=KEY.filter(k=>seen(k)),h=KEY.length-L.length;
- $('kf').innerHTML=kk.map(k=>`<button class="btn" data-kf="${k}" aria-pressed="${(S.kf||'All')==k}">${{All:'All',Opens:'Link starts',Deadline:'Deadlines',Exams:'Exams',Event:'Events'}[k]}</button>`).join('');
- $('kd').innerHTML=L.filter(k=>(S.kf||'All')=='All'||k[2]==S.kf).map(k=>`<div class="kd"><b>${date(k[0]).replace(/^(...)\w*/,'$1')}${k[1]?' to '+(Math.floor(k[1]/100)==Math.floor(k[0]/100)?k[1]%100:date(k[1]).replace(/^(...)\w*/,'$1')):''}</b><span><span class="kind" style="--c:${KC[k[2]]}">${k[2]}</span>${k[3]}</span></div>`).join('')+(h?`<p style="margin:12px 0 0">${h} later dates are hidden to avoid spoilers.</p>`:'');
+ const m=Math.floor(S.day/100),y=m>12?2012:2011,mm=(m-1)%12,first=new Date(y,mm,1).getDay(),n=new Date(y,mm+1,0).getDate();
+ $('cm').innerHTML=MS.map(x=>`<option value="${x}">${mname(x)}</option>`).join('');$('cm').value=m;$('ct').textContent=mname(m);$('mp').disabled=m<=4;$('mn').disabled=m>=15;
+ const fr=CALIDS.map((_,i)=>[i,who(i)]).filter(x=>x[1]&&!['hermit','empress'].includes(x[1][0]));
+ if(S.hl&&S.hl.startsWith('f-')&&!fr.some(x=>'f-'+x[0]==S.hl))S.hl='';
+ $('hl').innerHTML='<option value="">Nothing picked</option><option value="lunch">I can cook lunch</option><optgroup label="A friend is free">'+fr.map(([i,w])=>`<option value="f-${i}">${w[1]} is free</option>`).join('')+'</optgroup><optgroup label="A job is open">'+JOBS.map(j=>`<option value="${j.id}">${j.n} is open</option>`).join('')+'</optgroup>';$('hl').value=S.hl;
+ const tag=(c,t)=>`<b style="--c:${c}">${t}</b>`;
+ // always six weeks, filled with the days before and after
+ const pn=new Date(y,mm,0).getDate();
+ $('cal').innerHTML=DAY.map(d=>`<span>${d}</span>`).join('')+Array.from({length:42},(_,j)=>{const i=j-first,ot=i<0||i>=n,num=i<0?pn+i+1:i>=n?i-n+1:i+1,mo=i<0?m-1:i>=n?m+1:m,d=mo*100+num,c=CAL[d];
+  if(mo<4||mo>15)return`<button class="ot" disabled>${num}</button>`;
+  const ks=[...new Set(KEY.filter(k=>seen(k)&&kon(k,d)).map(k=>k[2]))],lu=LUNCH.some(x=>x.d==d);
+  return`<button data-day="${d}" class="${!c||c[2]?'off':c[1]?'rn':''} ${ot?'ot':''} ${lit(d)?'av':''}" aria-pressed="${d==S.day}" aria-label="${date(d)}${c&&c[1]?', rain':''}${ks.length?', '+ks.join(', '):''}${lu?', lunch night':''}${S.jobs[d]?', worked':''}">${num}<i>${ks.map(k=>tag(KC[k],TAG[k])).join('')}${lu?tag('#b8480f','Lunch'):''}${S.jobs[d]?tag('var(--alm)','Worked'):''}</i></button>`}).join('');
+ $('key').innerHTML=[['','#cfe6f5','Rain'],['','#e9d99a','Busy or skipped'],['r',KC.Opens,'Link opens'],['r',KC.Deadline,'Last day'],['r',KC.Exams,'Exam'],['r',KC.Event,'Event'],['r','#b8480f','Lunch night'],['r','var(--alm)','You worked'],['o','','Your pick above']].map(([k,c,t])=>`<span><i class="${k}" style="${c?'--c:'+c:''}"></i>${t}</span>`).join('');
+ const d=S.day,c=CAL[d],ks=KEY.filter(k=>seen(k)&&kon(k,d));
+ const busy=t=>t=='-'?'No free time':d<=cap()||/Midterms|Finals|Exams/.test(t)?(t=='Storyline'?'Story event':esc(t)):'Something is planned';
+ const ppl=a=>{const v=a.map(who),h=v.filter(x=>!x).length,s=v.filter(Boolean);return`<div class="names">${s.map(([id,n])=>`<button data-go="${id}">${n}</button>`).join('')}${h?`<span>${h} not met yet</span>`:''}${v.length?'':'<span>Nobody listed</span>'}</div>`};
+ const slot=(t,e)=>{const b=c?c[e?3:2]:1;return`<div class="slot ${e?'':'d'}"><h4>${t}${b?`<small>${c?busy(b):'Skipped'}</small>`:''}</h4>${b?`<p>${c?'You can’t choose what to do.':'The story skips this day.'}</p>`:`<b>Friends</b>${ppl(dayLinks(c,e))}${e?dayLunch(d):''}${dayJobs(d,e?'e':'d')}`}</div>`};
+ const ds=Object.keys(CAL).map(Number).sort((a,b)=>a-b),pv=ds.filter(x=>x<d).pop(),nt=ds.find(x=>x>d);
+ const wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][c?c[0]:new Date(y,mm,d%100).getDay()];
+ $('day').innerHTML=`<div class="cbar"><button class="btn" ${pv?`data-day="${pv}"`:'disabled'} aria-label="Previous day">◀</button><h3 style="font-size:21px">${date(d)}</h3><button class="btn" ${nt?`data-day="${nt}"`:'disabled'} aria-label="Next day">▶</button></div><p class="sub">${wd}${c?c[1]?', rainy. Some friends stay in.':', no rain':''}</p><div class="nts">${ks.map(k=>`<div class="note"><span class="kind" style="--c:${KC[k[2]]}">${TAG[k[2]]}</span><span>${k[3]}</span></div>`).join('')||'<p style="margin:0;text-align:center;color:var(--dim)">No key dates today.</p>'}</div>${slot('Daytime',0)}${slot('Evening',1)}`;
+ const kk=['All','Opens','Deadline','Exams','Event'],vis=KEY.filter(k=>seen(k)),h=KEY.length-vis.length,sf=(S.kf||'All'),mo=k=>Math.floor(k[0]/100);
+ $('kt').innerHTML=(S.yr?'All dates to remember':'Coming up from '+mname(m))+(h?`<small style="display:block;font:500 14px/1.4 Barlow,sans-serif;margin-top:4px">${h} later dates are hidden to avoid spoilers.</small>`:'');$('yr').textContent=S.yr?'Show the next 8':'Show all months';
+ $('kf').innerHTML=kk.map(k=>`<button class="btn" data-kf="${k}" aria-pressed="${sf==k}">${{All:'All',Opens:'Link starts',Deadline:'Last days',Exams:'Exams',Event:'Events'}[k]}</button>`).join('');
+ const L=vis.filter(k=>sf=='All'||k[2]==sf),sh=x=>date(x).replace(/^(...)\w*/,'$1'),row=k=>`<div class="kd"><b>${sh(k[0])}${k[1]?'<br>to '+(Math.floor(k[1]/100)==mo(k)?k[1]%100:sh(k[1])):''}</b><span class="kind" style="--c:${KC[k[2]]}">${TAG[k[2]]}</span><span>${k[3]}</span></div>`;
+ let at=L.findIndex(k=>(k[1]||k[0])>=m*100);if(at<0)at=L.length;at=Math.max(0,Math.min(at,L.length-8));
+ $('kd').innerHTML=S.yr?MS.map(x=>[x,L.filter(k=>mo(k)==x)]).filter(x=>x[1].length).map(([x,a])=>`<div class="mg"><h4>${mname(x)}</h4><div>${a.map(row).join('')}</div></div>`).join(''):`<div class="k8">${L.slice(at,at+8).map(row).join('')}</div>`;
 }
 const CL=[['sport','kou','Basketball','Kou','Tue, Thu, Sat, some Wed','Cancelled','Diligence','Kou’s story comes first.','You want Kou’s story. Two of the three books from Sunday outings depend on your rank, so they are easier to miss.'],['sport','daisuke','Soccer','Daisuke','Tue, Thu, Sat, some Wed','Cancelled','Diligence','Daisuke’s story comes first.','You want every book. The Sunday outings that give them are not tied to your rank.'],
 ['cult','yumi','Drama','Yumi','Mon, Tue, Thu','Still meets','Expression','A family story. It splits into friendship or romance at rank 10.','You like a heavier, more dramatic story.'],['cult','ayane','Music','Ayane','Mon, Tue, Thu','Still meets','Expression','A shy player finds her confidence. It splits into friendship or romance at rank 8.','You like a gentler story. Some answers also raise a stat.']];
@@ -474,30 +530,51 @@ function jobs(){
  const L=Object.entries(S.jobs).flatMap(([x,a])=>a.map(id=>[+x,job(id)])).sort((a,b)=>b[0]-a[0]),st={};L.forEach(([,j])=>st[j.up]=(st[j.up]||0)+3);
  $('sum').innerHTML=L.length?`<span>${L.length}${L.length==1?' shift':' shifts'} in total</span>`+Object.entries(st).map(([a,b])=>`<span>${a} +${b}</span>`).join(''):'<span>Nothing logged yet. Pick a day in the calendar and tap “I worked this”.</span>';
  $('log').innerHTML=L.map(([x,j])=>`<div><span><b>${date(x)}</b><br>${j.n}</span><button class="btn" data-log="${j.id}" data-on="${x}" aria-label="Remove ${j.n} on ${date(x)}">Remove</button></div>`).join('')}
-const dayJobs=d=>{const a=JOBS.filter(j=>open(j,d)||(S.jobs[d]||[]).includes(j.id)).sort((a,b)=>(S.took[b.id]||0)-(S.took[a.id]||0));if(d<423)return'';
+const dayJobs=(d,t)=>{const a=JOBS.filter(j=>j.t==t&&(open(j,d)||(S.jobs[d]||[]).includes(j.id))).sort((a,b)=>(S.took[b.id]||0)-(S.took[a.id]||0));if(!a.length)return'';
  const sec=['courage','understanding','expression','knowledge'],w=(CAL[d]||[0])[0];
- return`<b style="display:block;margin-top:4px">Jobs open this day</b>`+(a.length?a.map(j=>{const on=(S.jobs[d]||[]).includes(j.id);return`<div class="shift"><span>${j.n}<small>${j.t=='d'?'Daytime':'Evening'} · ${j.up}${j.id=='pub'?w>0&&w<5?' and '+sec[w-1]:' and a stat you choose':''}${S.took[j.id]?'':' · not taken yet'}</small></span><button class="btn ${on?'on':''}" data-log="${j.id}" aria-pressed="${on}">${on?'Worked ✓':'I worked this'}</button></div>`}).join(''):'<p style="margin:4px 0 0">None. The day and evening are both taken up.</p>')};
-const V=['enemies','bosses','choices','links','calendar','clubs','jobs','quiz'];
+ return`<b>Jobs, tap one if you worked it</b><div class="jg">${a.map(j=>{const on=(S.jobs[d]||[]).includes(j.id);return`<button class="btn ${on?'on':S.took[j.id]?'':'nt'}" data-log="${j.id}" aria-pressed="${on}">${j.n}${on?' ✓':''}<small>${j.up}${j.id=='pub'?w>0&&w<5?' and '+sec[w-1]:' and your pick':''}</small></button>`}).join('')}</div>`};
+// lunches: date, dish, perfect choice, okay choice, who loves it (link ids), needs the current dungeon cleared
+const LUNCH=[[425,'Ginger Pork','Score it with a knife','Boil it to remove the fat','magician chariot daisuke',1],[512,'Meat Stew','Simmer with a drop lid','Simmer with no lid','magician chariot kou'],[524,'Sweet and Sour Pork','Potato starch','Flour','chariot daisuke',1],[531,'Yakiniku Bento','Soy sauce','Sugar','chariot daisuke',1],[612,'Potato Salad','Smash them while still hot','Stir-fry with the ham','priestess moon yumi ayane'],[629,'Hamburgers','Cut a hole and look for juice','Press the center to test the bounce','chariot daisuke hanged',1],[706,'Daigaku-imo','Deep fry them','Grill with a grill net','priestess kou yumi',1],[712,'Pudding','Vanilla extract','Vanilla ice cream','emperor moon yumi ayane'],[714,'Fried Chicken','Potato starch','Coat with flour','magician priestess chariot kou'],[904,'Carrot and Burdock Root Kinpira','Soy sauce and mirin','Sugar and salt','priestess yumi'],[911,'Chakin Sushi','Thinned eggs','Bamboo leaves','priestess lovers yumi ayane'],[921,'Vichyssoise','Lots of milk','Lots of water','magician lovers moon',1],[926,'Marinated Spinach','Strain it','Cool it','priestess kou',1],[929,'Tonkatsu','Flour, egg, then panko','Egg, flour, then panko','chariot daisuke',1],[1002,'Kakuni','Mirin, sugar and sake','Salt, sugar and soy sauce','emperor chariot daisuke',1],[1012,'Croquettes','High','Medium','magician lovers chariot hanged ayane'],[1025,'Grilled Fish','Strong heat, but from far away','Low heat up close','magician priestess kou yumi'],[1101,'California Rolls','Mix and cool at the same time','Refrigerate after mixing','emperor fortune moon'],[1311,'Gyoza','Olive oil','Snacks','chariot kou hanged'],[1316,'Mentaiko Pasta','Mayonnaise','Ice cream','fortune yumi'],[1323,'Oden','Keep on a low flame and don’t boil','Medium flame, slowly bring to a boil','magician emperor daisuke'],[1326,'Cream Stew','Dump in all the cold milk','Add the milk little by little','lovers moon'],[1401,'Broiled Fish','Wrap it tightly','Wrap it loosely','priestess ayane']
+].map(([d,n,a,b,w,c])=>({d,n,a,b,w:w.split(' '),c}));
+const met=id=>{const l=LINKS.find(l=>l.id==id);return l.s<=cap()&&!(S.sport&&l.a=='Strength'&&id!=S.sport)&&!(S.cult&&l.a=='Sun'&&id!=S.cult)?l:null};
+const opts=x=>`<div class="opt win" style="--c:#128a4c"><b>Perfect</b><span>${x.a}</span></div><div class="opt" style="--c:#a86400"><b>Okay</b><span>${x.b}</span></div><div class="opt" style="--c:#c22431"><b>Ruined</b><span>The other choice</span></div>`;
+const loves=x=>{const m=x.w.map(met).filter(Boolean),h=x.w.filter(id=>LINKS.find(l=>l.id==id).s>cap()).length;return`<div class="names">${m.map(l=>`<button data-go="${l.id}">${l.n}</button>`).join('')}${h?`<span>${h} not met yet</span>`:''}${m.length||h?'':'<span>Anyone you like</span>'}</div>`};
+const dish=x=>`<h3>${x.n}<small>${date(x.d)}, evening</small></h3>${opts(x)}<b>Loved by</b>${loves(x)}${x.c?'<p style="font-size:14px;font-weight:500">Only appears if you’ve cleared the current dungeon.</p>':''}<button class="btn ${S.lunch[x.d]?'on':''}" data-lunch="${x.d}" aria-pressed="${!!S.lunch[x.d]}">${S.lunch[x.d]?'Made it perfectly ✓':'I made it perfectly'}</button>`;
+function lunch(){
+ const nx=LUNCH.find(x=>x.d>=S.day)||LUNCH[LUNCH.length-1],k=LUNCH.filter(x=>S.lunch[x.d]).length;
+ $('nl').innerHTML=`<b>${LUNCH.some(x=>x.d>=S.day)?'Next lunch after '+date(S.day):'The last lunch of the year'}</b>`+dish(nx);
+ $('gt').textContent=k>=5?`Cooking With Gas trophy earned, with ${k} perfect lunches`:`Cooking With Gas trophy: ${k} of 5 perfect lunches`;
+ $('gas').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<k?'on':''}"></i>`).join('');
+ const f=[...new Set(LUNCH.flatMap(x=>x.w))].map(met).filter(Boolean);if(!f.some(l=>l.id==S.lw))S.lw='';
+ $('lw').innerHTML='<option value="">Loved by anyone</option>'+f.map(l=>`<option value="${l.id}">Loved by ${l.n}</option>`).join('');$('lw').value=S.lw;
+ $('lh').setAttribute('aria-pressed',!!S.lh);
+ const q=$('lq').value.trim().toLowerCase(),hit=x=>!q||[x.n,x.a,x.b,date(x.d),...x.w.map(met).filter(Boolean).map(l=>l.n)].join(' ').toLowerCase().includes(q);
+ const L=LUNCH.filter(x=>(!S.lw||x.w.includes(S.lw))&&!(S.lh&&S.lunch[x.d])&&hit(x));
+ $('lc').textContent=L.length?`${L.length} of ${LUNCH.length} dishes. The choice that isn’t shown ruins the lunch.`:'No dishes match. Try a shorter word or clear the filters.';
+ $('lun').innerHTML=[['April to July',0,800],['September to November',801,1200],['January and February',1201,1600]].map(([t,a,b])=>{const m=L.filter(x=>x.d>a&&x.d<b);return m.length?`<div><h3>${t}</h3><div class="panel"><div class="lr hd" aria-hidden="true"><span>Date</span><span>Dish</span><span>Perfect choice</span><span>Okay choice</span><span>Loved by</span><span></span></div>${m.map(x=>{const on=!!S.lunch[x.d];return`<div class="lr ${x==nx?'nx':''}"><span class="dt">${date(x.d).replace(/^(...)\w*/,'$1')}</span><b>${x.n}${x==nx?'<small>Your next lunch</small>':x.c?'<small>Clear the dungeon first</small>':''}</b><em class="pf" data-l="Perfect">${x.a}</em><em class="ok" data-l="Okay">${x.b}</em>${loves(x)}<button class="btn ${on?'on':''}" data-lunch="${x.d}" aria-pressed="${on}" aria-label="${x.n}: ${on?'made':'mark as made'}">${on?'Made ✓':'Made it'}</button></div>`}).join('')}</div></div>`:''}).join('')}
+const dayLunch=d=>{const x=LUNCH.find(x=>x.d==d);return x?`<b>Cook lunch: ${x.n}</b><div class="lu2"><div class="opt win" style="--c:#128a4c"><b>Perfect</b><span>${x.a}</span></div><small>Okay: ${x.b}. The last choice ruins it.</small></div>`:''};
+const V=['enemies','bosses','choices','links','calendar','clubs','jobs','lunch','quiz'];
 function route(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'enemies';V.forEach(v=>$('v-'+v).hidden=v!=h);
  document.querySelectorAll('.tabs a').forEach(a=>a.hash=='#'+h?(a.setAttribute('aria-current','page'),a.parentNode.scrollLeft=a.offsetLeft-60):a.removeAttribute('aria-current'));
  if(h=='quiz'){if(!Z)qstart()}else{clearInterval(tm);Z=null}}
-function all(){fill();tv();list();bosses();choices();links_();cal();clubs();jobs();save()}
+function all(){fill();tv();list();bosses();choices();links_();cal();clubs();jobs();lunch();save()}
 $('dsel').onchange=e=>{S.d=+e.target.value;S.f=1;page=0;S.dun=D[S.d][0];all();flick();if(!$('v-quiz').hidden)qstart()};
 $('pp').onclick=()=>{page--;tv();flick()};$('px').onclick=()=>{page++;tv();flick()};
 $('t0').onclick=()=>{S.tips=0;tv();fit();flick();save()};$('t1').onclick=()=>{S.tips=1;tv();flick();save()};
 $('fdn').onclick=()=>{page=0;S.f--;tv();bosses();save();flick()};$('fup').onclick=()=>{page=0;S.f++;tv();bosses();save();flick()};
-$('q').oninput=list;$('dun').onchange=e=>{S.dun=e.target.value;list();save()};$('sort').onchange=e=>{S.sort=e.target.value;list();save()};
+$('q').oninput=list;$('cm').onchange=e=>goMonth(+e.target.value);$('hl').onchange=e=>{S.hl=e.target.value;cal();save()};$('mp').onclick=()=>goMonth(Math.floor(S.day/100)-1);$('mn').onclick=()=>goMonth(Math.floor(S.day/100)+1);$('yr').onclick=()=>{S.yr=S.yr?0:1;cal();save()};
+$('lq').oninput=lunch;$('lh').onclick=()=>{S.lh=S.lh?0:1;lunch();save()};$('lw').onchange=e=>{S.lw=e.target.value;lunch();save()};$('dun').onchange=e=>{S.dun=e.target.value;list();save()};$('sort').onchange=e=>{S.sort=e.target.value;list();save()};
 $('spoil').onclick=()=>{S.all=S.all?0:1;all()};
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 document.addEventListener('click',v=>{const g=a=>v.target.closest('['+a+']');let b;
  if(b=g('data-o'))open_(b.dataset.o);else if(b=g('data-p')){peek[b.dataset.p]=1;bosses()}
  else if(b=g('data-w')){S.w=+b.dataset.w;list();save()}else if(b=g('data-m')){S.m=+b.dataset.m;choices();save()}
  else if(b=g('data-l')){S.link=b.dataset.l;links_();save()}else if(b=g('data-r')){S.rank[S.link]=+b.dataset.r;links_();save()}
- else if(b=g('data-cm')){S.day=+b.dataset.cm*100+(+b.dataset.cm==4?18:1);cal();save()}else if(b=g('data-day')){S.day=+b.dataset.day;cal();jobs();save()}
- else if(b=g('data-took')){const i=b.dataset.took;S.took[i]=S.took[i]?0:1;jobs();cal();save()}else if(b=g('data-log'))logJob(b.dataset.log,+(b.dataset.on||S.day))
- else if(b=g('data-hl')){const i=b.dataset.hl,j=b.dataset.jump;S.hl=!j&&S.hl==i?'':i;if(j&&S.day<job(i).s)S.day=job(i).s;cal();jobs();save();if(j)location.hash='calendar'}
+ else if(b=g('data-day'))goDay(+b.dataset.day)
+ else if(b=g('data-lunch')){const i=b.dataset.lunch;S.lunch[i]=S.lunch[i]?0:1;lunch();save()}else if(b=g('data-took')){const i=b.dataset.took;S.took[i]=S.took[i]?0:1;jobs();cal();save()}else if(b=g('data-log'))logJob(b.dataset.log,+(b.dataset.on||S.day))
+ else if(b=g('data-hl')){const i=b.dataset.hl,j=b.dataset.jump;S.hl=i;if(j&&S.day<job(i).s)S.day=job(i).s;cal();jobs();save();if(j)location.hash='calendar'}
  else if(b=g('data-kf')){S.kf=b.dataset.kf;cal();save()}else if(b=g('data-go')){S.link=b.dataset.go;links_();save();location.hash='links'}
- else if(b=g('data-club')){const[k,i]=b.dataset.club.split(':');S[k]=S[k]==i?'':i;clubs();links_();cal();save()}
+ else if(b=g('data-club')){const[k,i]=b.dataset.club.split(':');S[k]=S[k]==i?'':i;clubs();links_();cal();lunch();save()}
  else if(g('data-next')){S.rank[S.link]=(S.rank[S.link]||0)+1;links_();save()}});
 document.addEventListener('change',v=>{const k=v.target.dataset.c;if(k){S.ck[k]=v.target.checked?1:0;save()}});
 addEventListener('hashchange',()=>{route();document.querySelector('.tabs').scrollIntoView()});
