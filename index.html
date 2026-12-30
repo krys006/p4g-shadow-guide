@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>P4G shadow guide</title>
-<meta name="claude:search" content="An interactive fan guide to Persona 4 Golden on a bright yellow page with a retro television. Turn the channel to your dungeon floor to see which Shadows appear and what they are weak to, practise hits on them, check boss affinities, look up dialogue choices, social link answers and classroom answers, check a calendar of who is free each day and key deadlines, compare school clubs, track part-time job shifts, look up boxed lunch recipes, read tips for each dungeon floor, and play a timed weakness quiz. Later dungeons stay hidden until you reach them. Also a bestiary, walkthrough companion or cheat sheet.">
+<meta name="claude:search" content="An interactive fan guide to Persona 4 Golden on a bright yellow page with a retro television. Turn the channel to your dungeon floor to see which Shadows appear and what they are weak to, practise hits on them, check boss affinities, look up dialogue choices, social link answers, how to start each romance, and classroom answers, check a calendar of who is free each day and key deadlines, compare school clubs, track part-time job shifts, look up boxed lunch recipes, see what to buy from TV shopping each week, read tips for each dungeon floor, and play a timed weakness quiz. Later dungeons stay hidden until you reach them. Also a bestiary, walkthrough companion or cheat sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Barlow:wght@500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--y:#ffd900;--y2:#ffc400;--ink:#1c1500;--card:#fffbe6;--red:#d9222f;--dim:#5a4a10;
@@ -62,7 +62,7 @@ button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}[hid
 </div></div>
 <style>
 .tabs{position:sticky;top:0;z-index:5;background:var(--ink)}.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
-.tabs a{flex:none;color:var(--y);text-decoration:none;font-weight:800;padding:14px 14px 11px;border-bottom:5px solid transparent}
+.tabs a{flex:none;color:var(--y);text-decoration:none;font-weight:800;padding:14px 10px 11px;border-bottom:5px solid transparent}
 .tabs a:first-child{margin-left:auto}.tabs a:last-child{margin-right:auto}
 .tabs a[aria-current]{background:var(--y);color:var(--ink)}
 main{padding-block:30px 56px;background:var(--y2)}.view{display:grid;gap:18px}
@@ -78,7 +78,7 @@ button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transit
 .boss p{grid-column:1/-1;margin:6px 0 0;font-weight:500}
 .veil{border-style:dashed;background:#ffe98a}
 </style>
-<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#enemies">Enemies</a><a href="#bosses">Bosses</a><a href="#choices">Story and class answers</a><a href="#links">Social links</a><a href="#calendar">Calendar</a><a href="#clubs">Clubs</a><a href="#jobs">Jobs</a><a href="#lunch">Lunches</a><a href="#quiz">Weakness quiz</a></div></nav>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#enemies">Enemies</a><a href="#bosses">Bosses</a><a href="#choices">Story and class answers</a><a href="#links">Social links</a><a href="#romance">Romance</a><a href="#calendar">Calendar</a><a href="#clubs">Clubs</a><a href="#jobs">Jobs</a><a href="#lunch">Lunches</a><a href="#shop">TV shopping</a><a href="#quiz">Weakness quiz</a></div></nav>
 <main><div class="wrap">
 <section class="view" id="v-enemies"><h2>Every Shadow you can meet so far</h2>
 <div class="bar"><input type="search" id="q" placeholder="Search a name, e.g. Hand" aria-label="Search enemies"><select id="dun" aria-label="Dungeon"></select><select id="sort" aria-label="Sort"><option value="l">Sort by level</option><option value="n">Sort by name</option><option value="x">Sort by EXP</option></select></div>
@@ -138,6 +138,18 @@ button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transit
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:430px;margin:12px 0}.week span{text-align:center;border-radius:7px;padding:5px 0;background:#efe3b0;color:var(--dim);font-size:14px}.week .on{background:var(--ink);color:var(--y);font-weight:800}
 .club{display:grid;gap:10px;align-content:start}.club dl{grid-template-columns:84px 1fr}.club.sel{background:#fff;outline:5px solid var(--ink)}.club p{margin:0}
 </style>
+<style>
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px}
+.rom{display:flex;flex-direction:column;gap:12px}.rom.tg{background:#fff;outline:5px solid var(--ink)}.rom.shut{opacity:.72}.rom p{margin:0;max-width:none}.rom .rt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rom .rt span{font-weight:800;font-size:15px;text-align:right}
+.rom .now{background:#fff3b0;border-radius:9px;padding:8px 12px;font-weight:700;line-height:1.35}
+.stp{list-style:none;margin:0;padding:0;display:grid;gap:9px}.stp li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;font-weight:500;line-height:1.4}.stp li>b{font-size:14px;font-weight:800;color:var(--dim);padding-top:1px}
+.say2{border:2px solid #b3123f;border-radius:10px;overflow:hidden}.say2>b{display:block;background:#b3123f;color:#fff;padding:6px 12px;font-size:15px}.say2 span{display:block;background:#fff;padding:8px 12px;font-weight:800;font-size:17px;line-height:1.35}.say2 small{display:block;background:#fff;padding:0 12px 9px;font-size:14px;font-weight:500;color:var(--dim)}
+.rom .bar{margin-top:auto}.rom .bar .btn{flex:1 1 130px;line-height:1.2}.rlink{margin-top:14px}
+</style>
+<section class="view" id="v-romance" hidden><h2>Romance</h2>
+<div class="panel next"><div><h3>How dating works</h3><ul class="how"><li>Raise her social link. At a certain rank, one answer starts the romance and the other keeps you friends.</li><li>Save before that rank, because you can’t change your mind afterward.</li><li>Then keep going to rank 10. Dating someone doesn’t max the link for you.</li><li>Staying friends costs you nothing. The link still reaches rank 10 and unlocks the same Persona.</li></ul></div>
+<div><h3>Big date days</h3><ul class="how"><li><b>December 24:</b> one girlfriend can spend Christmas Eve with you. Get her to rank 10 before then.</li><li><b>February 14:</b> everyone you’re dating invites you for Valentine’s Day. You can only accept one.</li></ul><h3 style="margin-top:16px">Dating more than one?</h3><p style="margin:8px 0 0;font-weight:500">The game allows it and your links don’t drop. But you have to turn the others down on Valentine’s Day, and some of them are hurt.</p><p id="rn" style="margin:14px 0 0;font-weight:800" aria-live="polite"></p></div></div>
+<div class="rgrid" id="rg"></div><p id="rh" style="margin:0"></p></section>
 <section class="view" id="v-calendar" hidden><h2>Calendar</h2><p>Pick a day to plan it. This assumes you clear each dungeon early. Until you do, your party members are mostly busy.</p>
 <div class="ctop"><label for="cm">Month<select id="cm"></select></label><label for="hl">Outline the days when<select id="hl"></select></label></div>
 <div class="calw"><div class="panel"><div class="cbar"><button class="btn" id="mp" aria-label="Previous month">◀</button><h3 id="ct"></h3><button class="btn" id="mn" aria-label="Next month">▶</button></div><div class="cal" id="cal"></div><div class="key" id="key"></div></div><div class="panel" id="day" aria-live="polite"></div></div>
@@ -172,6 +184,21 @@ button.card:hover{background:#fff;transform:translateY(-2px)}button.card{transit
 <div class="panel next"><div class="dish" id="nl"></div><div><h3>How it works</h3><ul class="how"><li>On these dates, check the fridge at home in the evening. Cooking uses up that evening.</li><li>You get three choices. The perfect one gives link points, the okay one only lets you share, and the last one ruins the lunch.</li><li>On the next school day, share it with a student whose social link you’ve started.</li><li>A perfect lunch is worth 2 points, or 3 if they love that dish.</li></ul><p style="margin:14px 0 0"><b id="gt"></b></p><div class="gas" id="gas"></div></div></div>
 <div class="bar"><input type="search" id="lq" placeholder="Search dish, friend or month" aria-label="Search lunches"><select id="lw" aria-label="Loved by"></select><button class="btn" id="lh">Hide ones I made</button></div><p id="lc" aria-live="polite" style="margin:0"></p><div class="lun" id="lun"></div></section>
 <style>
+.sr{display:grid;grid-template-columns:62px minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1fr);gap:8px 14px;align-items:stretch;padding:12px 0;border-top:2px solid #e6d58a;line-height:1.3}.sr.hd{border:0;font-size:14px;color:var(--dim);padding:8px 0}.sr.hd+.sr{border:0}
+.sr .dt,.sr .why{align-self:center;font-weight:800}.sr .why{font-weight:600;font-size:15px}.sr .why b{display:block}.sr.nx{background:#fff3b0;margin-inline:-16px;padding-inline:16px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-content:start;text-align:left;border:2px solid #d9c67a;border-radius:10px;background:#fffdf3;padding:9px 12px;min-height:44px;width:100%}.set:hover{border-color:var(--ink)}
+.set b{font-weight:800}.set .yen{font-weight:800;white-space:nowrap}.set small{grid-column:1/-1;font-size:14px;font-weight:500;color:var(--dim)}
+.set.pk{border-color:#128a4c;background:#e6f4e4}.set.pk small{color:#2c5a3c}.set mark{background:#128a4c;color:#fff;border-radius:6px;padding:1px 7px;font-size:13px;margin-right:6px}
+.set[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--y)}.set[aria-pressed=true] small{color:#ffeb8a}
+.shn{display:grid;gap:10px;align-content:start}.shn h3 small{display:block;font:600 15px/1.4 Barlow,sans-serif;color:var(--dim)}.shn p{margin:0}
+@media(max-width:900px){.sr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sr.hd{display:none}.sr:nth-child(2){border:0}.sr .dt,.sr .why{grid-column:1/-1}}
+@media(max-width:560px){.sr{grid-template-columns:minmax(0,1fr)}}
+.nts button.lk{border:0;background:none;padding:0;text-align:left;text-decoration:underline;font-weight:700}
+</style>
+<section class="view" id="v-shop" hidden><h2>TV shopping</h2>
+<div class="panel next"><div class="shn" id="sn"></div><div><h3>How it works</h3><ul class="how"><li>Tanaka’s Amazing Commodities is on the TV in your room. It airs on Sunday, and again on Monday and Tuesday if you missed it.</li><li>You can only buy one of the two sets each week. It arrives at home a few days later.</li><li>Orders also earn Prize Stickers. Mail in 3 at the shopping district mailbox for a prize. Quest 10 needs them too.</li><li>Tap a set to mark it as bought. Tap again to undo.</li></ul><p style="margin:14px 0 0"><b id="st"></b></p><div class="gas" id="sg"></div></div></div>
+<div class="bar"><input type="search" id="sq" placeholder="Search item, effect or month" aria-label="Search TV shopping"><button class="btn" id="sv">Best deals only</button><button class="btn" id="sx">Hide past weeks</button></div><p id="sc" aria-live="polite" style="margin:0"></p><div class="lun" id="sl"></div></section>
+<style>
 .quiz{background:#1a2440;background-image:radial-gradient(circle at 50% 30%,#35508c,#121a33);color:#fff;border:5px solid var(--ink);border-radius:26px;padding:22px;display:grid;gap:16px;justify-items:center;text-align:center}
 .quiz .pic{width:130px;height:130px}.quiz .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;max-width:560px}
 .opts button{min-height:54px;border:2.5px solid #0d1326;border-radius:12px;background:var(--c);color:#fff;font-weight:800}.opts button:hover{filter:brightness(1.15)}.opts .yes{outline:4px solid var(--y)}.opts .no{opacity:.35}
@@ -205,10 +232,12 @@ dl{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;margin:0}dt{color:va
 <dt>Enemies</dt><dd><a href="https://github.com/aqiu384/megaten-fusion-tool">megaten-fusion-tool</a></dd>
 <dt>Bosses</dt><dd><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2132014646">Steam shadow guide</a>, <a href="https://samurai-gamers.com/persona-4-golden/p4g-yukikos-castle-dungeon-guide/">Samurai Gamers</a></dd>
 <dt>Choices, links</dt><dd><a href="https://github.com/ronwindy/persona-4-golden-guide">ronwindy’s guide</a>, <a href="https://github.com/Lawlheart/Persona-4-Golden-Guide">Lawlheart’s guide</a></dd>
+<dt>Romance</dt><dd><a href="https://arcanafuse.com/p4-golden/guides/romance/">ArcanaFuse</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2131261904">Steam link guide</a>, with ronwindy’s guide</dd>
 <dt>Schedules</dt><dd><a href="https://www.siliconera.com/here-are-the-persona-4-golden-social-link-locations/">Siliconera</a>, with both guides above</dd>
 <dt>Clubs</dt><dd><a href="https://megatenwiki.com/wiki/Artisan_Apprentice">Megami Tensei Wiki</a></dd>
 <dt>Jobs</dt><dd><a href="https://www.rpgsite.net/feature/9822-persona-4-golden-part-time-jobs-every-job-requirements-rewards">RPG Site</a>, <a href="https://megatenwiki.com/wiki/Part-Time_Jobs">Megami Tensei Wiki</a></dd>
 <dt>Lunches</dt><dd><a href="https://megatenwiki.com/wiki/Cooking">Megami Tensei Wiki</a>, <a href="https://www.gamepur.com/guides/persona-4-golden-all-boxed-lunch-recipes">Gamepur</a></dd>
+<dt>TV shopping</dt><dd><a href="https://megatenwiki.com/wiki/Tanaka%27s_Amazing_Commodities">Megami Tensei Wiki</a>, <a href="https://finalweapon.net/2023/01/20/persona-4-golden-p4g-shopping-channel-guide/">Final Weapon</a></dd>
 <dt>Class answers</dt><dd><a href="https://www.pushsquare.com/guides/persona-4-golden-exam-answers-all-school-and-test-questions-answered">Push Square</a></dd></dl></div></div></footer>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 <script src="data.js"></script>
@@ -316,7 +345,7 @@ const pic=e=>`<svg class="pic" style="--c:${tone(e)}" viewBox="-7 -7 78 78" aria
 const st=document.createElement('style');st.textContent='.pic{--k:#1c1500}.pic .K{fill:var(--k)}.pic .W{fill:#fff7d1;stroke:var(--k);stroke-width:2.500}.pic .A{fill:#ffd93b;stroke:var(--k);stroke-width:2.500}.pic .S{fill:none;stroke:var(--k);stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}';document.head.append(st);
 const tag=(i,t)=>`<span class="el" style="--c:var(--${EL[i][1]})">${t||EL[i][0]}</span>`;
 const wk=e=>weak(e).map(i=>tag(i)).join('')||(e.m?tag(7,'Almighty'):'<span>No weakness</span>');
-let S={d:1,f:3,all:0,done:{},ck:{},link:'magician',rank:{},m:4,w:-1,dun:'yc',sort:'l',best:0,day:419,kf:'All',sport:'',cult:'',tips:0,jobs:{},took:{},hl:'',lunch:{},lw:'',lh:0,yr:0};
+let S={d:1,f:3,all:0,done:{},ck:{},link:'magician',rank:{},m:4,w:-1,dun:'yc',sort:'l',best:0,day:419,kf:'All',sport:'',cult:'',tips:0,jobs:{},took:{},hl:'',lunch:{},lw:'',lh:0,shop:{},love:{},sv:0,sx:0,yr:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('p4gGuide')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('p4gGuide',JSON.stringify(S))}catch(e){}};
 const ok=i=>S.all||i<=S.d,cap=()=>S.all?9999:D[S.d][3],dn=i=>ok(i)?D[i][1]:'Dungeon '+i,di=k=>D.findIndex(d=>d[0]==k);
@@ -423,12 +452,13 @@ function choices(){
 }
 const GROUPS=[['Your team',['magician','chariot','priestess','emperor','lovers','fortune']],['School',['kou','daisuke','yumi','ayane','moon','hanged']],['Home',['justice','hierophant']],['Around town',['aeon','temperance','hermit','jester','empress','devil','tower','death']]];
 function links_(){
+ romance();
  const c=cap(),v=LINKS.filter(l=>l.s<=c&&!(S.sport&&l.a=='Strength'&&l.id!=S.sport)&&!(S.cult&&l.a=='Sun'&&l.id!=S.cult)),h=LINKS.filter(l=>l.s>c).length;if(!v.find(l=>l.id==S.link))S.link=v[0]?v[0].id:'';
  $('who').innerHTML=GROUPS.map(([t,ids])=>{const m=ids.map(id=>v.find(l=>l.id==id)).filter(Boolean);return m.length?`<section style="--n:${m.length}"><h3>${t}</h3><div>${m.map(l=>`<button class="btn" data-l="${l.id}" aria-pressed="${S.link==l.id}">${l.n}<small>${l.a}</small></button>`).join('')}</div></section>`:''}).join('')+(h?`<p>${h} more unlock later in the story.</p>`:'');
  const l=v.find(l=>l.id==S.link);if(!l){$('link').innerHTML='<p>Social links open on April 16.</p>';return}
  const i=Math.min(S.rank[l.id]||0,l.k.length-1),[r,n,qs]=l.k[i];
  $('link').innerHTML=`<h3>${l.n}, ${l.a} arcana</h3><p>${esc(l.t)}</p>${(w=>`${w[0]?`<div class="week" role="img" aria-label="Usually free on ${[...w[0]].map(x=>DAY[x]).join(', ')}">${DAY.map((x,j)=>`<span class="${w[0].includes(j)?'on':''}">${x}</span>`).join('')}</div>`:''}<dl style="margin:12px 0"><dt>Where</dt><dd>${w[2]}</dd><dt>${w[0]?'In rain':'When'}</dt><dd>${w[1]}</dd><dt>Finish by</dt><dd>${w[3]}</dd></dl>${w[4]?`<p><span class="kind" style="--c:#d9222f">Deadline</span>${w[4]}</p>`:''}`)(W[l.id])}<b>Which rank are you going for?</b><div class="ranks">${l.k.map((k,j)=>`<button class="btn ${j<i?'past':''}" data-r="${j}" aria-pressed="${j==i}">${k[0]}${/^(Romance|Friends|Other route)/.test(k[1])?' '+k[1].match(/^(Romance|Friends|Other route)/)[0].toLowerCase():''}</button>`).join('')}</div>
- <h3>Reaching rank ${r}</h3>${n?`<p style="margin:6px 0 0">${esc(n)}.</p>`:''}${qs.map(([q,a,p])=>`<div class="say"><q>${esc(q)}</q><div class="a">${a.length?a.map(([t,rq,lo])=>`<span class="pick${lo?' alt':''}">${esc(t)}<small>+${lo||p}${rq?' · '+esc(rq):''}</small></span>`).join(''):'<span class="any">Any answer. It does not change your points.</span>'}</div></div>`).join('')}
+ <h3>Reaching rank ${r}</h3>${n?`<p style="margin:6px 0 0">${esc(n)}.</p>`:''}${romNote(l,l.k[i])}${qs.map(([q,a,p])=>`<div class="say"><q>${esc(q)}</q><div class="a">${a.length?a.map(([t,rq,lo])=>`<span class="pick${lo?' alt':''}">${esc(t)}<small>+${lo||p}${rq?' · '+esc(rq):''}</small></span>`).join(''):'<span class="any">Any answer. It does not change your points.</span>'}</div></div>`).join('')}
  ${i<l.k.length-1?'<button class="btn on" data-next="1">Rank reached, show the next one</button>':''}`;
 }
 let Z=null,tm=0;
@@ -476,29 +506,29 @@ const who=i=>{const a=CALIDS[i],id=a=='strength'?(S.sport||'kou'):a=='sun'?(S.cu
 const MS=[4,5,6,7,8,9,10,11,12,13,14,15],mname=x=>MN[(x-1)%12+1],TAG={Opens:'Link',Deadline:'Last day',Exams:'Exam',Event:'Event'};
 const dayLinks=(c,e)=>e?c[5]:c[1]?c[4].filter(i=>{const n={strength:'kou',sun:'yumi',hangedman:'hanged'}[CALIDS[i]]||CALIDS[i];return W[n][1]!='No'}):c[4];
 // what the outline picker matches: a job id, 'lunch', or 'f-' plus a link's calendar number
-const lit=d=>{const h=S.hl,c=CAL[d];if(!h||!c)return 0;if(h=='lunch')return LUNCH.some(x=>x.d==d);if(h.startsWith('f-')){const i=+h.slice(2);return(!c[2]&&dayLinks(c).includes(i))||(!c[3]&&c[5].includes(i))}return open(job(h),d)};
-const goDay=d=>{S.day=d;cal();jobs();lunch();save()},goMonth=m=>goDay(m*100+(m==4?18:1));
+const lit=d=>{const h=S.hl,c=CAL[d];if(!h||!c)return 0;if(h=='lunch')return LUNCH.some(x=>x.d==d);if(h=='shop')return SHOP.some(x=>d>=x.d&&d<=shEnd(x.d));if(h.startsWith('f-')){const i=+h.slice(2);return(!c[2]&&dayLinks(c).includes(i))||(!c[3]&&c[5].includes(i))}return open(job(h),d)};
+const goDay=d=>{S.day=d;cal();jobs();lunch();shop();save()},goMonth=m=>goDay(m*100+(m==4?18:1));
 function cal(){
  const m=Math.floor(S.day/100),y=m>12?2012:2011,mm=(m-1)%12,first=new Date(y,mm,1).getDay(),n=new Date(y,mm+1,0).getDate();
  $('cm').innerHTML=MS.map(x=>`<option value="${x}">${mname(x)}</option>`).join('');$('cm').value=m;$('ct').textContent=mname(m);$('mp').disabled=m<=4;$('mn').disabled=m>=15;
  const fr=CALIDS.map((_,i)=>[i,who(i)]).filter(x=>x[1]&&!['hermit','empress'].includes(x[1][0]));
  if(S.hl&&S.hl.startsWith('f-')&&!fr.some(x=>'f-'+x[0]==S.hl))S.hl='';
- $('hl').innerHTML='<option value="">Nothing picked</option><option value="lunch">I can cook lunch</option><optgroup label="A friend is free">'+fr.map(([i,w])=>`<option value="f-${i}">${w[1]} is free</option>`).join('')+'</optgroup><optgroup label="A job is open">'+JOBS.map(j=>`<option value="${j.id}">${j.n} is open</option>`).join('')+'</optgroup>';$('hl').value=S.hl;
+ $('hl').innerHTML='<option value="">Nothing picked</option><option value="lunch">I can cook lunch</option><option value="shop">TV shopping is on</option><optgroup label="A friend is free">'+fr.map(([i,w])=>`<option value="f-${i}">${w[1]} is free</option>`).join('')+'</optgroup><optgroup label="A job is open">'+JOBS.map(j=>`<option value="${j.id}">${j.n} is open</option>`).join('')+'</optgroup>';$('hl').value=S.hl;
  const tag=(c,t)=>`<b style="--c:${c}">${t}</b>`;
  // always six weeks, filled with the days before and after
  const pn=new Date(y,mm,0).getDate();
  $('cal').innerHTML=DAY.map(d=>`<span>${d}</span>`).join('')+Array.from({length:42},(_,j)=>{const i=j-first,ot=i<0||i>=n,num=i<0?pn+i+1:i>=n?i-n+1:i+1,mo=i<0?m-1:i>=n?m+1:m,d=mo*100+num,c=CAL[d];
   if(mo<4||mo>15)return`<button class="ot" disabled>${num}</button>`;
-  const ks=[...new Set(KEY.filter(k=>seen(k)&&kon(k,d)).map(k=>k[2]))],lu=LUNCH.some(x=>x.d==d);
-  return`<button data-day="${d}" class="${!c||c[2]?'off':c[1]?'rn':''} ${ot?'ot':''} ${lit(d)?'av':''}" aria-pressed="${d==S.day}" aria-label="${date(d)}${c&&c[1]?', rain':''}${ks.length?', '+ks.join(', '):''}${lu?', lunch night':''}${S.jobs[d]?', worked':''}">${num}<i>${ks.map(k=>tag(KC[k],TAG[k])).join('')}${lu?tag('#b8480f','Lunch'):''}${S.jobs[d]?tag('var(--alm)','Worked'):''}</i></button>`}).join('');
- $('key').innerHTML=[['','#cfe6f5','Rain'],['','#e9d99a','Busy or skipped'],['r',KC.Opens,'Link opens'],['r',KC.Deadline,'Last day'],['r',KC.Exams,'Exam'],['r',KC.Event,'Event'],['r','#b8480f','Lunch night'],['r','var(--alm)','You worked'],['o','','Your pick above']].map(([k,c,t])=>`<span><i class="${k}" style="${c?'--c:'+c:''}"></i>${t}</span>`).join('');
- const d=S.day,c=CAL[d],ks=KEY.filter(k=>seen(k)&&kon(k,d));
+  const ks=[...new Set(KEY.filter(k=>seen(k)&&kon(k,d)).map(k=>k[2]))],lu=LUNCH.some(x=>x.d==d),tv2=SHOP.some(x=>x.d==d);
+  return`<button data-day="${d}" class="${!c||c[2]?'off':c[1]?'rn':''} ${ot?'ot':''} ${lit(d)?'av':''}" aria-pressed="${d==S.day}" aria-label="${date(d)}${c&&c[1]?', rain':''}${ks.length?', '+ks.join(', '):''}${lu?', lunch night':''}${tv2?', TV shopping':''}${S.jobs[d]?', worked':''}">${num}<i>${ks.map(k=>tag(KC[k],TAG[k])).join('')}${lu?tag('#b8480f','Lunch'):''}${tv2?tag('#7a4a00','Shop'):''}${S.jobs[d]?tag('var(--alm)','Worked'):''}</i></button>`}).join('');
+ $('key').innerHTML=[['','#cfe6f5','Rain'],['','#e9d99a','Busy or skipped'],['r',KC.Opens,'Link opens'],['r',KC.Deadline,'Last day'],['r',KC.Exams,'Exam'],['r',KC.Event,'Event'],['r','#b8480f','Lunch night'],['r','#7a4a00','TV shopping'],['r','var(--alm)','You worked'],['o','','Your pick above']].map(([k,c,t])=>`<span><i class="${k}" style="${c?'--c:'+c:''}"></i>${t}</span>`).join('');
+ const d=S.day,c=CAL[d],ks=KEY.filter(k=>seen(k)&&kon(k,d)),sw=SHOP.find(x=>d>=x.d&&d<=shEnd(x.d));
  const busy=t=>t=='-'?'No free time':d<=cap()||/Midterms|Finals|Exams/.test(t)?(t=='Storyline'?'Story event':esc(t)):'Something is planned';
  const ppl=a=>{const v=a.map(who),h=v.filter(x=>!x).length,s=v.filter(Boolean);return`<div class="names">${s.map(([id,n])=>`<button data-go="${id}">${n}</button>`).join('')}${h?`<span>${h} not met yet</span>`:''}${v.length?'':'<span>Nobody listed</span>'}</div>`};
  const slot=(t,e)=>{const b=c?c[e?3:2]:1;return`<div class="slot ${e?'':'d'}"><h4>${t}${b?`<small>${c?busy(b):'Skipped'}</small>`:''}</h4>${b?`<p>${c?'You can’t choose what to do.':'The story skips this day.'}</p>`:`<b>Friends</b>${ppl(dayLinks(c,e))}${e?dayLunch(d):''}${dayJobs(d,e?'e':'d')}`}</div>`};
  const ds=Object.keys(CAL).map(Number).sort((a,b)=>a-b),pv=ds.filter(x=>x<d).pop(),nt=ds.find(x=>x>d);
  const wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][c?c[0]:new Date(y,mm,d%100).getDay()];
- $('day').innerHTML=`<div class="cbar"><button class="btn" ${pv?`data-day="${pv}"`:'disabled'} aria-label="Previous day">◀</button><h3 style="font-size:21px">${date(d)}</h3><button class="btn" ${nt?`data-day="${nt}"`:'disabled'} aria-label="Next day">▶</button></div><p class="sub">${wd}${c?c[1]?', rainy. Some friends stay in.':', no rain':''}</p><div class="nts">${ks.map(k=>`<div class="note"><span class="kind" style="--c:${KC[k[2]]}">${TAG[k[2]]}</span><span>${k[3]}</span></div>`).join('')||'<p style="margin:0;text-align:center;color:var(--dim)">No key dates today.</p>'}</div>${slot('Daytime',0)}${slot('Evening',1)}`;
+ $('day').innerHTML=`<div class="cbar"><button class="btn" ${pv?`data-day="${pv}"`:'disabled'} aria-label="Previous day">◀</button><h3 style="font-size:21px">${date(d)}</h3><button class="btn" ${nt?`data-day="${nt}"`:'disabled'} aria-label="Next day">▶</button></div><p class="sub">${wd}${c?c[1]?', rainy. Some friends stay in.':', no rain':''}</p><div class="nts">${ks.map(k=>`<div class="note"><span class="kind" style="--c:${KC[k[2]]}">${TAG[k[2]]}</span><span>${k[3]}</span></div>`).join('')+(sw?`<div class="note"><span class="kind" style="--c:#7a4a00">Shop</span><span><button class="lk" data-tvshop="1">${sw.p?sw[sw.p][0]+', '+yen(sw[sw.p][1]):'TV shopping: skip this week'}</button></span></div>`:'')||'<p style="margin:0;text-align:center;color:var(--dim)">No key dates today.</p>'}</div>${slot('Daytime',0)}${slot('Evening',1)}`;
  const kk=['All','Opens','Deadline','Exams','Event'],vis=KEY.filter(k=>seen(k)),h=KEY.length-vis.length,sf=(S.kf||'All'),mo=k=>Math.floor(k[0]/100);
  $('kt').innerHTML=(S.yr?'All dates to remember':'Coming up from '+mname(m))+(h?`<small style="display:block;font:500 14px/1.4 Barlow,sans-serif;margin-top:4px">${h} later dates are hidden to avoid spoilers.</small>`:'');$('yr').textContent=S.yr?'Show the next 8':'Show all months';
  $('kf').innerHTML=kk.map(k=>`<button class="btn" data-kf="${k}" aria-pressed="${sf==k}">${{All:'All',Opens:'Link starts',Deadline:'Last days',Exams:'Exams',Event:'Events'}[k]}</button>`).join('');
@@ -553,17 +583,86 @@ function lunch(){
  $('lc').textContent=L.length?`${L.length} of ${LUNCH.length} dishes. The choice that isn’t shown ruins the lunch.`:'No dishes match. Try a shorter word or clear the filters.';
  $('lun').innerHTML=[['April to July',0,800],['September to November',801,1200],['January and February',1201,1600]].map(([t,a,b])=>{const m=L.filter(x=>x.d>a&&x.d<b);return m.length?`<div><h3>${t}</h3><div class="panel"><div class="lr hd" aria-hidden="true"><span>Date</span><span>Dish</span><span>Perfect choice</span><span>Okay choice</span><span>Loved by</span><span></span></div>${m.map(x=>{const on=!!S.lunch[x.d];return`<div class="lr ${x==nx?'nx':''}"><span class="dt">${date(x.d).replace(/^(...)\w*/,'$1')}</span><b>${x.n}${x==nx?'<small>Your next lunch</small>':x.c?'<small>Clear the dungeon first</small>':''}</b><em class="pf" data-l="Perfect">${x.a}</em><em class="ok" data-l="Okay">${x.b}</em>${loves(x)}<button class="btn ${on?'on':''}" data-lunch="${x.d}" aria-pressed="${on}" aria-label="${x.n}: ${on?'made':'mark as made'}">${on?'Made ✓':'Made it'}</button></div>`}).join('')}</div></div>`:''}).join('')}
 const dayLunch=d=>{const x=LUNCH.find(x=>x.d==d);return x?`<b>Cook lunch: ${x.n}</b><div class="lu2"><div class="opt win" style="--c:#128a4c"><b>Perfect</b><span>${x.a}</span></div><small>Okay: ${x.b}. The last choice ruins it.</small></div>`:''};
-const V=['enemies','bosses','choices','links','calendar','clubs','jobs','lunch','quiz'];
+// TV shopping: date, set A [items, yen, what it does], set B, pick (a, b or empty to skip), why, best deal
+const SHOP=[
+[529,['Adios Shoes, 2 Slimming Food',5980,'Shoes for Chie: 110 attack, 82 accuracy, +3 Agility'],['Medical Kit, 4 Medicine',2980,'The kit heals the whole party 100 HP'],'a','Cheap upgrade for Chie. Get B if you don’t use her.'],
+[605,['Jingi Fundoshi, 2 Slimming Food',11800,'Armor for the boys: 72 defense, +10 HP'],['Inaba Trout, 1 or 2 Amber Seema',2980,'Fish for quests, trades and healing'],'b','Give the trout to Daidara from June 14 (Quest 32) for a 144-attack knife for Yosuke.',1],
+[612,['Fire Suppressor, 2 Herbal Pill',4980,'Accessory: better chance to dodge fire'],['Balm of Life, 4 Curse Paper',2980,'Revives one ally with full HP. The paper is a dark instant kill'],'b','A cheap full revive. The accessory also turns up in golden chests.'],
+[619,['Power Belt, 2 Herbal Pill',4980,'Accessory: +2 Strength'],['Huge Fish, 4 Ice Cube',9800,'The fish fully heals one ally or can be traded'],'a','Half the price, and useful right away.'],
+[626,['Myth-like Sword, 2 Herbal Pill',9800,'Sword for you: 140 attack, 80 accuracy'],['2 Purifying Salt, 2 Segaki Rice',3980,'Salt clears stat drops. Rice is a light instant kill'],'a','A strong sword for June.'],
+[703,['Armada Bustier, 2 Giant Candy',20800,'Armor for the girls: 118 defense, +5 Magic'],['30 Peach Seed, 10 Soul Drop',2980,'20 HP each, and 10 SP each'],'b','100 SP of healing for almost nothing.',1],
+[711,['Blessed Hands, 2 Giant Candy',39800,'Accessory: healing spells heal 50% more'],['Growth 2 card, 2 Hell Magatama',24800,'Card skill: an unequipped Persona still earns half EXP'],'b','You can trade 4 Amber Seema for Blessed Hands at the riverbank in July.'],
+[717,['Purple Suit, 2 Giant Candy',20800,'Armor for the boys: 116 defense, may counter physical attacks'],['2 Diamond Shield, 6 Heavy Soup',8800,'Shields raise the party’s defense. Soup heals'],'a','Strong armor for this point in the game.'],
+[724,['Kitchen Knife, 2 Giant Candy',11800,'Knife for Yosuke: 140 attack, +10 Strength'],['24 Second Maid, Dr. Salt NEO',7800,'Drinks that restore 5 SP each'],'b','Over 120 SP. The knife is on sale again on August 7.'],
+[731,['Maneki Neko, 2 Giant Candy',7980,'Accessory: +4 Luck'],['2 Smart Bomb, 2 Super Sonic',6980,'Bombs hit all enemies. Super Sonic raises hit and evasion'],'a','Lasts all game, for about the same price.'],
+[807,['Paladin Armor, 2 Longevity Pill',20800,'Armor for the boys: 166 defense, may dodge physical attacks'],['Kitchen Knife, Myth-like Sword',12800,'Both have 140 attack'],'a','A big jump in defense. The weapons are getting old by now.'],
+[814,['Wooden Bat, 2 Longevity Pill',14400,'Two-handed weapon for you: 200 attack, only 30 accuracy'],['6 Segaki Rice, 4 Purifying Salt',8800,'Light instant kills, and clearing stat drops'],'','The bat misses far too often. Save your money.'],
+[822,['2 or 3 Genji Beetle, 2 Longevity Pill',9800,'Bugs used as fishing bait'],['12 Tiny Soul Tomato, 5 Hiranya Cabbage',4800,'20 SP each. Cabbage cures ailments'],'b','240 SP in total.',1],
+[828,['Thief Dagger, 2 Longevity Pill',20800,'Knife for Yosuke: 170 attack, 74 accuracy'],['2 Hell Magatama, 2 Arc Magatama',12800,'Fire and electric attack items'],'a','Only if you use Yosuke. If not, skip.'],
+[904,['Charm Drape, 2 Heavy Soup',21800,'Armor for the girls: 167 defense, +5 Endurance'],['2 Chest Key, 5 Prize Sticker',6800,'Keys open golden chests'],'b','Cheap keys, and stickers for prizes.'],
+[911,['Fuuma Bundou, 2 Heavy Soup',27800,'Weapon: 190 attack, 94 accuracy'],['4 Inaba Trout, 1 or 2 Dry Ice',6980,'Fish for quests, trades and healing'],'b','Saves a lot of fishing time.'],
+[918,['Reprisal Chain, 2 Heavy Soup',21800,'Accessory: 15% chance to counter physical attacks'],['Soma, 2 Purifying Water',14800,'Soma fully restores the party’s HP and SP'],'b','Keep the Soma for a hard boss.'],
+[925,['Death Scudetto, 2 Wasabi Jelly',28800,'Weapon: 260 attack, only 50 accuracy'],['8 Diet Food, 8 Odd Morsel',5980,'50 HP and 100 HP. The Morsels can cause fear'],'b','Cheap healing. The weapon misses a lot.'],
+[1002,['Peach Battlesuit, 2 Wasabi Jelly',29800,'Armor for the girls: 211 defense, may dodge physical attacks'],['Red Goldfish, 10 Bread Crumbs',9800,'For fishing and cats. Guides list 2 or 10 goldfish'],'a','Strong armor that lasts a while.'],
+[1009,['Nice Shoes, 2 Wasabi Jelly',28800,'Shoes for Chie: 260 attack, may dodge physical attacks'],['2 or 3 Huge Fish, 4 Dry Ice',19800,'Each fish fully heals one ally or can be traded'],'b','Trade 2 fish at the riverbank for a Red Battlesuit. The shoes are cheaper on November 13.'],
+[1016,['Red Battlesuit, 2 Diet Food',29800,'Armor for the boys: 216 defense, 20% less physical damage'],['3 Physical Mirror, 3 Magic Mirror',19800,'Each reflects one attack'],'b','Mirrors save lives in boss fights. The suit is cheaper on November 13.'],
+[1023,['Pure Assassin, 2 Diet Food',29800,'Weapon: 300 attack, 75 accuracy, may poison'],['2 Chest Key, 5 Prize Sticker',6800,'Keys open golden chests'],'b','Cheap keys again.'],
+[1031,['Ryugu Stone, 2 Diet Food',14000,'A rare gem to trade for weapons at the pub'],['Bead Melon, Scapegoat Eggplant',9800,'Full HP and SP for one ally. Eggplant blocks an instant kill'],'b','Guides disagree on the stone’s price. Get it if yours says ¥14,000.','','¥14,000 or ¥49,800'],
+[1106,['Eagle Eye, 2 Diet Food',49800,'Accessory: great chance to dodge physical attacks'],['Meguro Tuna, 3 Hachiro Octopus',12800,'Full HP for one ally, and 10 SP each'],'','Trade 3 Huge Fish at the riverbank for the Eagle Eye instead.'],
+[1113,['Reisen Brace, 2 Diet Food',19800,'Accessory: +4 to all stats'],['Nice Shoes, Red Battlesuit',19800,'Shoes for Chie and armor for the boys'],'a','One of the best accessories you can buy. B is great value too.',1],
+[1120,['Angel Skirt, 2 Diet Food',59800,'Armor for the girls: 284 defense, 20% less physical damage'],['Soma, 4 Amrita Soda',19800,'Full party restore, and cures for the whole party'],'a','Get B if money is tight.'],
+[1310,['Auto-Mataru card, 2 Wasabi Jelly',49800,'Card skill: the party starts fights with an attack boost'],['3 Tetracorn, 3 Makaracorn',9800,'Each reflects one physical or magic attack'],'a','Saves a turn in every fight.'],
+[1315,['Book of the Void, 2 Giant Candy',21800,'Accessory: blocks Rage, Fear, Silence, Enervation and Confusion'],['1 or 2 Bead Chain, 2 Cyclone Magatama',12800,'Bead Chain fully heals the party’s HP'],'a','Get B if you need emergency healing.'],
+[1322,['4 Soul Food, 2 Diet Food',24800,'Soul Food fully restores one ally’s SP'],['1 or 2 Ryugu Stone, 3 Amrita Soda',21800,'Gems for trading, and cures for the whole party'],'a','Lets you stay in a dungeon much longer.'],
+[1329,['Wizard’s Mark, 2 or 3 Longevity Pill',69800,'Accessory: restores 7 SP every turn'],['Masuda Stone, Kaiou Stone',39800,'Gems for trading'],'a','Pricey, but great on a healer.'],
+[1405,['Sonidori Wear, 2 Slimming Food',79800,'Armor for the boys: 315 defense, +100 HP'],['3 Homunculus, 5 Chest Key',19800,'Homunculus blocks an instant kill'],'a','Top-tier armor. Get B if money is tight.']
+].map(([d,a,b,p,w,best,tag])=>({d,a,b,p,w,best,tag}));
+const yen=n=>'¥'+n.toLocaleString('en');
+// last day of a week's show: the Tuesday
+const shEnd=d=>{const y=d>1300?2012:2011,x=new Date(y,Math.floor(d/100-1)%12,d%100);x.setDate(x.getDate()+(9-x.getDay())%7);return(x.getMonth()+1+(y>2011?12:0))*100+x.getDate()};
+const setB=(x,k)=>{const s=x[k],on=S.shop[x.d]==k;return`<button class="set ${x.p==k?'pk':''}" data-shop="${x.d}:${k}" aria-pressed="${on}"><b>${x.p==k?'<mark>Pick</mark>':''}${s[0]}</b><span class="yen">${k=='a'&&x.tag||yen(s[1])}</span><small>${on?'Bought ✓ ':''}${s[2]}</small></button>`};
+function shop(){
+ const nx=SHOP.find(x=>shEnd(x.d)>=S.day),b=SHOP.filter(x=>S.shop[x.d]),k=b.length;
+ $('sn').innerHTML=nx?`<b>${nx.d<=S.day?'On sale now':'Next show after '+date(S.day)}</b><h3>${date(nx.d)}<small>Order by ${date(shEnd(nx.d))}</small></h3>${setB(nx,'a')}${setB(nx,'b')}<p>${nx.p?'':'<b>Skip this week.</b> '}${nx.w}</p>`:'<b>No more shows this year</b><p>The last one is on February 5.</p>';
+ $('st').textContent=(k>=5?'Granter of Your Desires trophy earned':`Granter of Your Desires trophy: ${k} of 5 orders`)+(k?`. Spent so far: ${yen(b.reduce((n,x)=>n+x[S.shop[x.d]][1],0))}`:'');
+ $('sg').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<k?'on':''}"></i>`).join('');
+ $('sv').setAttribute('aria-pressed',!!S.sv);$('sx').setAttribute('aria-pressed',!!S.sx);
+ const q=$('sq').value.trim().toLowerCase(),L=SHOP.filter(x=>(!S.sv||x.best)&&(!S.sx||shEnd(x.d)>=S.day)&&(!q||[date(x.d),x.a[0],x.a[2],x.b[0],x.b[2],x.w].join(' ').toLowerCase().includes(q)));
+ $('sc').textContent=L.length?`${L.length} of ${SHOP.length} weeks. Green is the recommended set.`:'Nothing matches. Try a shorter word or turn off the filters.';
+ $('sl').innerHTML=[['May and June',0,700],['July and August',700,900],['September and October',900,1100],['November to February',1100,1500]].map(([t,a,z])=>{const m=L.filter(x=>x.d>a&&x.d<z);return m.length?`<div><h3>${t}</h3><div class="panel"><div class="sr hd" aria-hidden="true"><span>Date</span><span>Set A</span><span>Set B</span><span>Why</span></div>${m.map(x=>`<div class="sr ${x==nx?'nx':''}"><span class="dt">${date(x.d).replace(/^(...)\w*/,'$1')}</span>${setB(x,'a')}${setB(x,'b')}<span class="why">${x.p?'':'<b>Skip</b>'}${x.w}</span></div>`).join('')}</div></div>`:''}).join('')}
+// romance: link id, rank of the choice, lines to pick, line that keeps you friends, steps before it, warning
+const ROM=[
+['chariot',9,['Will you be my girlfriend?'],'I’m counting on you.',[['Stats','Raise Courage to level 3 or more for her best answers.']]],
+['priestess',9,['I really like you.'],'You’re my friend.',[['Stats','Raise Courage to level 4 for her best answers.']]],
+['yumi',10,['Hug her'],'Leave',[],'Joining drama closes Ayane’s link for this playthrough.'],
+['ayane',8,['Reveal your feelings for her'],'Change the subject',[['Rank 9','“Wanna come to my house?” needs high Courage. The other answers work too.']],'Joining music closes Yumi’s link for this playthrough.'],
+['aeon',9,['Because I love you.','Hug her'],'Because you’re my friend.',[['Rank 5','Only opens from July 24.'],['Rank 6, 10','Spend extra days with her first. She won’t rank up on every visit.']],'Finish by December 22. Turning down the hug puts you back on the friends route.'],
+['moon',10,['Accept it'],'Turn her down',[['Before','Say yes when she asks you to skip class. That starts the link.'],['Rank 6','When she says “Haha, just kidding”, pick “……”. If she then asks you out, pick “Are you sure about that?”']],'Don’t say “I’ll be your boyfriend” or “Sounds good” at rank 6. That’s a fake romance that ends in a breakup, and you lose the real one.',[6,'Pick “……”, then “Are you sure about that?” if she asks you out. Saying yes here starts a fake romance and closes the real one.']],
+['lovers',8,['Hold her'],'Stand there',[['Rank 6','“She’ll understand” needs Understanding level 5. You can also pick “Having second thoughts?”']],'The choice comes earlier than most, so save before rank 8.'],
+['fortune',8,['Protect Naoto','Because I love you.'],'Because we’re friends.',[['Rank 6','Pick “I’m glad you’re a girl.” Without it, the romance choice never works.']],'Two traps. “You’re on your own” at rank 5 sets the link back, and “Your gender doesn’t matter” at rank 6 closes the romance. You also have little time, so make this link a priority.',[6,'Pick “I’m glad you’re a girl.” The answer worth the most points, “Your gender doesn’t matter”, closes the romance for good.']]
+].map(([id,at,say,no,st,w,ex])=>({id,at,say,no,st,w,ex}));
+const goal=l=>{const k=l.k[Math.min(S.rank[l.id]||0,l.k.length-1)];return k[0]};
+function romance(){
+ const V2=ROM.map(x=>[x,LINKS.find(l=>l.id==x.id)]),v=V2.filter(([,l])=>l.s<=cap()),h=V2.length-v.length,tg=v.filter(([x])=>S.love[x.id]).map(([,l])=>l.n);
+ $('rn').textContent=tg.length?`You’re dating ${tg.length>1?tg.slice(0,-1).join(', ')+' and '+tg[tg.length-1]:tg[0]}.`:'You haven’t marked anyone as your girlfriend yet.';
+ $('rg').innerHTML=v.map(([x,l])=>{const g=goal(l),on=!!S.love[x.id],shut=l.a=='Sun'&&S.cult&&S.cult!=x.id,w=W[x.id],n=x.at-g;
+  const now=shut?`Closed. You joined the ${x.id=='yumi'?'music':'drama'} club.`:on?(g>=10?'You’re together. One last rank to go, or already maxed.':`You’re together. Next up is rank ${g}.`):n>0?`You’re working toward rank ${g}. The big choice is at rank ${x.at}.`:n==0?'The big choice is next. Save your game first!':'You’re past the choice. Mark it below if you’re together.';
+  return`<div class="panel rom ${on?'tg':''} ${shut?'shut':''}"><div class="rt"><h3>${l.n}</h3><span>${l.a}, choice at rank ${x.at}</span></div><p class="now">${now}</p><ol class="stp"><li><b>Start</b><span>${esc(l.t)}</span></li><li><b>Find her</b><span>${w[2]}, mostly ${[...w[0]].map(i=>DAY[i]).join(', ')}</span></li>${x.st.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><div class="say2"><b>Rank ${x.at}: pick this to date her</b><span>${x.say.map(s=>`“${s}”`).join(', then ')}</span><small>To stay friends: “${x.no}”</small></div>${x.w?`<p style="font-weight:500"><span class="kind" style="--c:#d9222f">Watch out</span>${x.w}</p>`:''}${shut?'':`<div class="bar"><button class="btn" data-go="${x.id}">All her answers</button><button class="btn ${on?'on':''}" data-love="${x.id}" aria-pressed="${on}">${on?'We’re dating ✓':'We’re dating'}</button></div>`}</div>`}).join('');
+ $('rh').textContent=h?`${h} more ${h>1?'girls appear':'girl appears'} here later in the story.`:'';
+}
+// reminder inside the social link answers, at the ranks where it matters
+const romNote=(l,k)=>{const x=ROM.find(x=>x.id==l.id);if(!x||/^(Friends|Other route)/.test(k[1]))return'';if(x.ex&&k[0]==x.ex[0])return`<div class="say2 rlink"><b>If you want to date ${l.n}</b><small style="padding-top:9px;font-size:16px;color:inherit">${x.ex[1]}</small></div>`;return k[0]==x.at?`<div class="say2 rlink"><b>Big choice: pick this to date ${l.n}</b><span>${x.say.map(s=>`“${s}”`).join(', then ')}</span><small>To stay friends: “${x.no}” Save before this rank.</small></div>`:''};
+const V=['enemies','bosses','choices','links','romance','calendar','clubs','jobs','lunch','shop','quiz'];
 function route(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'enemies';V.forEach(v=>$('v-'+v).hidden=v!=h);
  document.querySelectorAll('.tabs a').forEach(a=>a.hash=='#'+h?(a.setAttribute('aria-current','page'),a.parentNode.scrollLeft=a.offsetLeft-60):a.removeAttribute('aria-current'));
  if(h=='quiz'){if(!Z)qstart()}else{clearInterval(tm);Z=null}}
-function all(){fill();tv();list();bosses();choices();links_();cal();clubs();jobs();lunch();save()}
+function all(){fill();tv();list();bosses();choices();links_();cal();clubs();jobs();lunch();shop();save()}
 $('dsel').onchange=e=>{S.d=+e.target.value;S.f=1;page=0;S.dun=D[S.d][0];all();flick();if(!$('v-quiz').hidden)qstart()};
 $('pp').onclick=()=>{page--;tv();flick()};$('px').onclick=()=>{page++;tv();flick()};
 $('t0').onclick=()=>{S.tips=0;tv();fit();flick();save()};$('t1').onclick=()=>{S.tips=1;tv();flick();save()};
 $('fdn').onclick=()=>{page=0;S.f--;tv();bosses();save();flick()};$('fup').onclick=()=>{page=0;S.f++;tv();bosses();save();flick()};
 $('q').oninput=list;$('cm').onchange=e=>goMonth(+e.target.value);$('hl').onchange=e=>{S.hl=e.target.value;cal();save()};$('mp').onclick=()=>goMonth(Math.floor(S.day/100)-1);$('mn').onclick=()=>goMonth(Math.floor(S.day/100)+1);$('yr').onclick=()=>{S.yr=S.yr?0:1;cal();save()};
-$('lq').oninput=lunch;$('lh').onclick=()=>{S.lh=S.lh?0:1;lunch();save()};$('lw').onchange=e=>{S.lw=e.target.value;lunch();save()};$('dun').onchange=e=>{S.dun=e.target.value;list();save()};$('sort').onchange=e=>{S.sort=e.target.value;list();save()};
+$('lq').oninput=lunch;$('sq').oninput=shop;for(const k of['sv','sx'])$(k).onclick=()=>{S[k]=S[k]?0:1;shop();save()};$('lh').onclick=()=>{S.lh=S.lh?0:1;lunch();save()};$('lw').onchange=e=>{S.lw=e.target.value;lunch();save()};$('dun').onchange=e=>{S.dun=e.target.value;list();save()};$('sort').onchange=e=>{S.sort=e.target.value;list();save()};
 $('spoil').onclick=()=>{S.all=S.all?0:1;all()};
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 document.addEventListener('click',v=>{const g=a=>v.target.closest('['+a+']');let b;
@@ -571,6 +670,7 @@ document.addEventListener('click',v=>{const g=a=>v.target.closest('['+a+']');let
  else if(b=g('data-w')){S.w=+b.dataset.w;list();save()}else if(b=g('data-m')){S.m=+b.dataset.m;choices();save()}
  else if(b=g('data-l')){S.link=b.dataset.l;links_();save()}else if(b=g('data-r')){S.rank[S.link]=+b.dataset.r;links_();save()}
  else if(b=g('data-day'))goDay(+b.dataset.day)
+ else if(b=g('data-love')){const i=b.dataset.love;S.love[i]=S.love[i]?0:1;romance();save();const f=document.querySelector(`[data-love="${i}"]`);f&&f.focus({preventScroll:true})}else if(b=g('data-shop')){const[d,k]=b.dataset.shop.split(':'),n=b.closest('#sn')?'#sn':'#sl';S.shop[d]==k?delete S.shop[d]:S.shop[d]=k;shop();save();const f=document.querySelector(`${n} [data-shop="${d}:${k}"]`);f&&f.focus({preventScroll:true})}else if(g('data-tvshop'))location.hash='shop'
  else if(b=g('data-lunch')){const i=b.dataset.lunch;S.lunch[i]=S.lunch[i]?0:1;lunch();save()}else if(b=g('data-took')){const i=b.dataset.took;S.took[i]=S.took[i]?0:1;jobs();cal();save()}else if(b=g('data-log'))logJob(b.dataset.log,+(b.dataset.on||S.day))
  else if(b=g('data-hl')){const i=b.dataset.hl,j=b.dataset.jump;S.hl=i;if(j&&S.day<job(i).s)S.day=job(i).s;cal();jobs();save();if(j)location.hash='calendar'}
  else if(b=g('data-kf')){S.kf=b.dataset.kf;cal();save()}else if(b=g('data-go')){S.link=b.dataset.go;links_();save();location.hash='links'}
